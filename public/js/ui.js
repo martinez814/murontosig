@@ -70,19 +70,6 @@ export function toggleCapa(checkboxId, layerId) {
   actualizarPuntos3D();
 }
 
-export function toggleRelieve3D() {
-  const chk = document.getElementById('toggle-relieve-3d');
-  state.relieveVisible = chk ? chk.checked : true;
-  try {
-    localStorage.setItem(STORAGE_KEYS.RELIEVE_3D, String(state.relieveVisible));
-  } catch (e) {}
-
-  if (typeof state.configurarRelieveYAtmosfera === 'function') {
-    state.configurarRelieveYAtmosfera();
-  }
-  if (state.map) state.map.triggerRepaint();
-}
-
 // ==========================================
 // GESTOR DE ESTILOS Y COLAPSO DE PANELES
 // ==========================================
@@ -108,9 +95,6 @@ export function cambiarEstiloMapa(nuevoEstilo) {
   state.map.setStyle(nuevoEstilo);
 
   state.map.once('style.load', () => {
-    if (typeof state.configurarRelieveYAtmosfera === 'function') {
-      state.configurarRelieveYAtmosfera();
-    }
     if (state.custom3DLayer && !state.map.getLayer(state.custom3DLayer.id)) {
       state.map.addLayer(state.custom3DLayer);
     }
@@ -320,9 +304,9 @@ export function verVista3D() {
   if (!state.map) return;
   state.map.flyTo({
     center: MURONTO_CENTER,
-    zoom: 18.7,
-    pitch: 66,
-    bearing: -18,
+    zoom: 19.3,
+    pitch: 60,
+    bearing: -20,
     speed: 1.2
   });
 }

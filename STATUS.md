@@ -1,7 +1,7 @@
 # STATUS.md — Sistema WebGIS 3D (CIDE-MÜRÖNTÖ)
 
 > **Última actualización:** 2026-11-30  
-> **Modo de operación:** `Modo Planificador` (Relieve 3D de montañas implementado; listo para `git push` a Vercel)  
+> **Modo de operación:** `Modo Planificador` (Relieve 3D revertido; plataforma estable en plano arquitectónico)  
 > **Metodología:** C://GHOST (regido por `.agents/AGENTS.md`)
 
 ---
@@ -52,13 +52,13 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 - [x] **[ARQ-02] Fase 2 — Modularización de `public/js/map.js`:** Separado el monolito en 9 módulos ES (`config.js`, `state.js`, `scene3d.js`, `calibracion.js`, `puntos3d.js`, `auth.js`, `ui.js`, `visor360.js`, `main.js`) cargados vía `<script type="module">` desde `public/index.html`.
 - [~] **[GIS-01] Fase 3 — Trazado de espacios estructurales (polígonos):** Descartado por decisión del usuario (se mantiene la gestión mediante puntos espaciales 3D y modelos `.glb`).
 - [x] **[QA-01] Fase 4 — Verificación y optimización de activos:** Añadidos `scripts/verify.mjs` y scripts `verify`/`test` en `package.json`, renombrado `25-11-2026_05-33-48.jpg` sin espacios (con compatibilidad legacy en `visor360.js`), cabeceras de caché en `vercel.json` y `.env.example`.
-- [x] **[VIS-01] Mejora Visual — Relieve 3D de montañas, cielo y neblina atmosférica:** Integrado terreno DEM (`mapbox://mapbox.mapbox-terrain-dem-v1`, exageración `1.45x`), capa `sky`, `setFog` adaptable por estilo, anclaje dinámico `queryTerrainElevation` en `calibracion.js`, perspectiva `Vista 3D` ampliada y toggle `#toggle-relieve-3d` en `index.html`.
+- [~] **[VIS-01] Relieve 3D de montañas (`mapbox-dem`):** Implementado y descartado por decisión del usuario (el terreno DEM genera desniveles irregulares bajo el modelo arquitectónico).
 
 ---
 
 ## 5. Historial de Cambios
 
-- **2026-11-30 (Mejora Visual — Relieve 3D):** Activación de terreno DEM 3D (`mapbox-dem`) con exageración `1.45x`, cielo atmosférico (`sky`) y neblina (`setFog`) para visualizar las montañas de Caracas, anclaje dinámico de modelos `.glb` y pines 3D sobre la elevación del terreno (`obtenerElevacionTerrenoCentro`), ajuste de cámara `Vista 3D` e interruptor `⛰️ Montañas y Relieve 3D` en `public/index.html`.
+- **2026-11-30 (Reversión Relieve 3D):** Revertida la integración de terreno DEM (`mapbox-dem`), cielo y neblina atmosférica a solicitud del usuario (`Protocolo 10.3 — Creator Override`), restaurando la base plana estable bajo los modelos `.glb`.
 
 - **2026-11-26 (Fase 4):** Creado `scripts/verify.mjs` (`npm run verify` / `npm test`) para validar sintaxis ESM, grafo de imports/exports, manejadores HTML, JSON/GeoJSON, activos y seguridad; normalizado `public/panoramas/25-11-2026_05-33-48.jpg` con fallback compatible en `visor360.js`; configuradas cabeceras `Cache-Control` en `vercel.json` y creado `.env.example`.
 
