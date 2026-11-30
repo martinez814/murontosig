@@ -105,27 +105,23 @@ function checkHtmlHandlers() {
   pass('Todos los manejadores inline de index.html están expuestos en window');
 }
 
-/** Valida JSONs y GeoJSON del proyecto. */
+/** Valida archivos JSON del proyecto. */
 function checkJsonFiles() {
   const jsonPaths = [
     'package.json',
     'vercel.json',
-    'public/data/calibracion.json',
-    'public/data/edificio.geojson'
+    'public/data/calibracion.json'
   ];
 
   for (const rel of jsonPaths) {
     const full = path.join(ROOT, rel);
     try {
-      const parsed = JSON.parse(fs.readFileSync(full, 'utf8'));
-      if (rel.endsWith('.geojson') && parsed.type !== 'FeatureCollection') {
-        fail(`${rel} debe tener type="FeatureCollection"`);
-      }
+      JSON.parse(fs.readFileSync(full, 'utf8'));
     } catch (err) {
       fail(`JSON inválido en ${rel}: ${err.message}`);
     }
   }
-  pass('Archivos JSON y GeoJSON válidos');
+  pass('Archivos JSON válidos');
 }
 
 /** Verifica existencia de activos locales referenciados y ausencia de espacios en nombres. */

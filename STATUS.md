@@ -1,7 +1,7 @@
 # STATUS.md — Sistema WebGIS 3D (CIDE-MÜRÖNTÖ)
 
 > **Última actualización:** 2026-11-30  
-> **Modo de operación:** `Modo Planificador` (Relieve 3D revertido; plataforma estable en plano arquitectónico)  
+> **Modo de operación:** `Modo Planificador` (Limpieza de `edificio.geojson` completada; plataforma estable)  
 > **Metodología:** C://GHOST (regido por `.agents/AGENTS.md`)
 
 ---
@@ -22,7 +22,7 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
   - **Frontend:** HTML5, CSS3 (`public/css/main.css`), JavaScript ES Modules (`public/js/main.js`, `config.js`, `state.js`, `scene3d.js`, `calibracion.js`, `puntos3d.js`, `auth.js`, `ui.js`, `visor360.js`), Mapbox GL JS `v2.15.0`, Three.js `r128` + `GLTFLoader`.
   - **Servidor local auxiliar:** Node.js + Express (`^4.19.2`) en `server.js` (sirve `public/` para desarrollo local; sus endpoints `/api/calibracion` y `/api/puntos` ya no son invocados por `map.js`).
   - **Despliegue / Nube:** `vercel.json` (`outputDirectory: "public"`) y sincronización cliente con Firebase Cloud Firestore (`muronto-webgis`: documentos `edificio/calibracion` y `edificio/puntos`).
-  - **Activos espaciales y 3D:** `public/models/edificioM-v1.glb`, `public/models/medidasmetros-v2.glb`, `public/data/edificio.geojson`, `public/data/calibracion.json` (duplicado en raíz `./calibracion.json`), `public/office_data.js` (actualmente con `features: []`), `public/panoramas/`.
+  - **Activos espaciales y 3D:** `public/models/edificioM-v1.glb`, `public/models/medidasmetros-v2.glb`, `public/data/calibracion.json`, `public/office_data.js` (actualmente con `features: []`), `public/panoramas/`.
 - **Funcionalidades base ya presentes (verificadas en código y `git log`):**
   - Visor 3D Mapbox + Three.js con modelos independientes de fachada e interior y modo Rayos X.
   - Panel de calibración 3D independiente (`exterior` / `interior`) con persistencia en `localStorage`, Firestore y fallback `data/calibracion.json`.
@@ -31,7 +31,7 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
   - Barra inspectora de coordenadas en esquina inferior derecha.
 - **Hallazgos críticos resueltos y pendientes:**
   1. **Seguridad (`Resuelto en código`):** Eliminada `ADMIN_PASSWORD_CORRECTA` del cliente e integrado **Firebase Authentication** (`firebase-auth-compat.js` + `firestore.rules`). *Pendiente operativo en Firebase Console:* habilitar proveedor Correo/Contraseña, crear usuario admin y publicar `firestore.rules`.
-  2. **Limpieza y coherencia (`Parcialmente resuelto`):** Eliminado duplicado `./calibracion.json` en raíz y simplificado `server.js` a servidor estático local; sigue pendiente alinear `public/data/edificio.geojson` (3 niveles genéricos) con `PB` y `Mezzanina`.
+  2. **Limpieza y coherencia (`Resuelto`):** Eliminado duplicado `./calibracion.json` en raíz, simplificado `server.js` a servidor estático local y eliminado el archivo legado sin uso `public/data/edificio.geojson`.
   3. **Mantenibilidad (`Resuelto en Fase 2`):** `public/js/map.js` fue desacoplado en 9 módulos ES bajo `public/js/`.
   4. **Calidad y pruebas (`Resuelto en Fase 4`):** Añadido `scripts/verify.mjs` (`npm run verify` / `npm test`), normalizados nombres de panoramas sin espacios, añadido `.env.example` y cabeceras `Cache-Control` en `vercel.json`.
 
@@ -57,6 +57,8 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 ---
 
 ## 5. Historial de Cambios
+
+- **2026-11-30 (Limpieza):** Eliminado el archivo legado sin uso `public/data/edificio.geojson` y su entrada en `scripts/verify.mjs`.
 
 - **2026-11-30 (Reversión Relieve 3D):** Revertida la integración de terreno DEM (`mapbox-dem`), cielo y neblina atmosférica a solicitud del usuario (`Protocolo 10.3 — Creator Override`), restaurando la base plana estable bajo los modelos `.glb`.
 
