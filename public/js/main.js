@@ -61,6 +61,7 @@ import {
   toggleColapsoControlPanel,
   toggleColapsoEstilos,
   togglePanelMovil,
+  toggleRelieve3D,
   verVista2D,
   verVista3D
 } from './ui.js';
@@ -84,6 +85,7 @@ Object.assign(window, {
   // Navegación, estilos y paneles UI
   filtrarPorNivel,
   toggleCapa,
+  toggleRelieve3D,
   cambiarEstiloMapa,
   toggleColapsoEstilos,
   toggleColapsoControlPanel,

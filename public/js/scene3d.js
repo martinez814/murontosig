@@ -1,7 +1,7 @@
 // ==========================================
 // ESCENA 3D MAPBOX + THREE.JS (FACHADA E INTERIOR)
 // ==========================================
-import { MAPBOX_ACCESS_TOKEN, MURONTO_CENTER } from './config.js';
+import { MAPBOX_ACCESS_TOKEN, MURONTO_CENTER, STORAGE_KEYS } from './config.js';
 import { state } from './state.js';
 import {
   actualizarTransformacion,
@@ -221,6 +221,65 @@ export function reconfigurarFuentesYCapasGeoJSON() {
   if (typeof equipamientoData !== 'undefined') asegurarCapaOcultaGeoJSON(state.map, 'equipos-source', 'capa-equipos', equipamientoData);
 }
 
+/** Configura el relieve 3D (DEM), cielo atmosférico y neblina de profundidad para visualizar montañas. */
+export function configurarRelieveYAtmosfera() {
+  const map = state.map;
+  if (!map) return;
+
+  if (!map.getSource('mapbox-dem')) {
+    map.addSource('mapbox-dem', {
+      type: 'raster-dem',
+      url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
+      tileSize: 512,
+      maxzoom: 14
+    });
+  }
+
+  if (!map.getLayer('capa-cielo-atmosferico')) {
+    map.addLayer({
+      id: 'capa-cielo-atmosferico',
+      type: 'sky',
+      paint: {
+        'sky-type': 'atmosphere',
+        'sky-atmosphere-sun': [0.0, 75.0],
+        'sky-atmosphere-sun-intensity': 12
+      }
+    });
+  }
+
+  if (state.relieveVisible) {
+    map.setTerrain({ source: 'mapbox-dem', exaggeration: state.exageracionRelieve });
+    map.setLayoutProperty('capa-cielo-atmosferico', 'visibility', 'visible');
+
+    const esOscuro = String(state.estiloMapaActual).includes('dark');
+    if (typeof map.setFog === 'function') {
+      map.setFog(esOscuro ? {
+        range: [1.5, 14],
+        color: 'rgb(20, 30, 48)',
+        'horizon-blend': 0.15,
+        'high-color': 'rgb(15, 23, 42)',
+        'space-color': 'rgb(5, 8, 18)',
+        'star-intensity': 0.45
+      } : {
+        range: [1.5, 14],
+        color: 'rgb(220, 232, 245)',
+        'horizon-blend': 0.12,
+        'high-color': 'rgb(59, 130, 246)',
+        'space-color': 'rgb(15, 23, 42)',
+        'star-intensity': 0.05
+      });
+    }
+  } else {
+    map.setTerrain(null);
+    map.setLayoutProperty('capa-cielo-atmosferico', 'visibility', 'none');
+    if (typeof map.setFog === 'function') {
+      map.setFog(null);
+    }
+  }
+
+  actualizarTransformacion();
+}
+
 /** Inicializa el mapa Mapbox, capas Three.js, eventos de interacción y sincronización. */
 export function inicializarMapa() {
   mapboxgl.accessToken = MAPBOX_ACCESS_TOKEN;
@@ -230,7 +289,8 @@ export function inicializarMapa() {
     style: state.estiloMapaActual,
     center: MURONTO_CENTER,
     zoom: 19.2,
-    pitch: 55,
+    pitch: 58,
+    maxPitch: 82,
     bearing: -15,
     antialias: true
   });
@@ -238,6 +298,7 @@ export function inicializarMapa() {
   state.map = map;
   state.custom3DLayer = custom3DLayer;
   state.reconfigurarCapasGeoJSON = reconfigurarFuentesYCapasGeoJSON;
+  state.configurarRelieveYAtmosfera = configurarRelieveYAtmosfera;
 
   map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), 'top-right');
   map.addControl(new mapboxgl.FullscreenControl(), 'top-right');
@@ -251,6 +312,16 @@ export function inicializarMapa() {
   actualizarTransformacion();
 
   map.on('load', () => {
+    try {
+      const relieveGuardado = localStorage.getItem(STORAGE_KEYS.RELIEVE_3D);
+      if (relieveGuardado !== null) {
+        state.relieveVisible = relieveGuardado === 'true';
+        const chkRelieve = document.getElementById('toggle-relieve-3d');
+        if (chkRelieve) chkRelieve.checked = state.relieveVisible;
+      }
+    } catch (e) {}
+
+    configurarRelieveYAtmosfera();
     cargarCalibracionGuardada();
     map.addLayer(custom3DLayer);
     reconfigurarFuentesYCapasGeoJSON();

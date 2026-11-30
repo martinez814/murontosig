@@ -14,9 +14,27 @@ function aplicarGrupoTransformacion(grupo, calib) {
   grupo.updateMatrixWorld(true);
 }
 
-/** Sincroniza matriz base Mercator de Mapbox y aplica transformaciones a fachada e interior. */
+/** Obtiene la elevación actual del terreno en el centro de la sede (0 si no hay relieve activo). */
+export function obtenerElevacionTerrenoCentro() {
+  if (
+    state.relieveVisible &&
+    state.map &&
+    typeof state.map.getTerrain === 'function' &&
+    state.map.getTerrain() &&
+    typeof state.map.queryTerrainElevation === 'function'
+  ) {
+    const elev = state.map.queryTerrainElevation(MURONTO_CENTER, { exaggerated: true });
+    if (typeof elev === 'number' && !Number.isNaN(elev)) {
+      return elev;
+    }
+  }
+  return 0;
+}
+
+/** Sincroniza matriz base Mercator de Mapbox (anclada al terreno 3D) y aplica transformaciones a fachada e interior. */
 export function actualizarTransformacion() {
-  const modelAsMercatorCoordinate = mapboxgl.MercatorCoordinate.fromLngLat(MURONTO_CENTER, 0);
+  const terrainElev = obtenerElevacionTerrenoCentro();
+  const modelAsMercatorCoordinate = mapboxgl.MercatorCoordinate.fromLngLat(MURONTO_CENTER, terrainElev);
   const baseScale = modelAsMercatorCoordinate.meterInMercatorCoordinateUnits();
 
   state.modelTransform = {
