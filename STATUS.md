@@ -1,7 +1,7 @@
 # STATUS.md — Sistema WebGIS 3D (CIDE-MÜRÖNTÖ)
 
 > **Última actualización:** 2026-12-01  
-> **Modo de operación:** `Modo Planificador` (Edificios 3D del entorno implementados; listo para `git push` a Vercel)  
+> **Modo de operación:** `Modo Planificador` (Nueva panorámica `01-12-2026_05-57-09.jpg` integrada; lista para despliegue)  
 > **Metodología:** C://GHOST (regido por `.agents/AGENTS.md`)
 
 ---
@@ -58,6 +58,8 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 ---
 
 ## 5. Historial de Cambios
+
+- **2026-12-01 (Panoramas 360°):** Integrada nueva imagen panorámica `public/panoramas/01-12-2026_05-57-09.jpg` (renombrada sin espacios desde `01-12-2026 05.57.09.jpg`), añadida al selector `#puntoFoto360` en `public/index.html` y normalizada vía tabla de compatibilidad en `public/js/visor360.js`.
 
 - **2026-12-01 (Edificios del Entorno 3D):** Implementada la capa `capa-edificios-entorno` en `public/js/scene3d.js` para mostrar los edificios vecinos en 3D excluyendo únicamente el edificio de trabajo MÜRÖNTÖ (doble filtro espacial `within` + detección por punto-en-polígono sobre `composite`), soporte por estilo en `ui.js` y control `#toggle-edificios-entorno` en `public/index.html`.
 

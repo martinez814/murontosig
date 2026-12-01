@@ -165,8 +165,12 @@ export function abrirVisor360(urlImagen, titulo, subtitulo) {
     visor360Camera.updateProjectionMatrix();
   }
 
-  const urlNormalizada = String(urlImagen || '')
-    .replace('panoramas/25-11-2026 05.33.48.jpg', 'panoramas/25-11-2026_05-33-48.jpg');
+  const rutasLegadas = {
+    'panoramas/25-11-2026 05.33.48.jpg': 'panoramas/25-11-2026_05-33-48.jpg',
+    'panoramas/01-12-2026 05.57.09.jpg': 'panoramas/01-12-2026_05-57-09.jpg'
+  };
+  const rutaRaw = String(urlImagen || '');
+  const urlNormalizada = rutasLegadas[rutaRaw] || rutaRaw;
 
   const loader = new THREE.TextureLoader();
   loader.load(
