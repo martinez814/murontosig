@@ -23,7 +23,8 @@ export const STORAGE_KEYS = {
   LEGACY: 'muronto_calibracion_3d_v1',
   PUNTOS: 'muronto_puntos_usuario_v1',
   ROL: 'muronto_usuario_rol_v1',
-  MAP_STYLE: 'muronto_map_style'
+  MAP_STYLE: 'muronto_map_style',
+  EDIFICIOS_ENTORNO: 'muronto_edificios_entorno'
 };
 
 // Base oficial predeterminada (Reinicio Eterno verificado)

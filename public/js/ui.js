@@ -70,6 +70,23 @@ export function toggleCapa(checkboxId, layerId) {
   actualizarPuntos3D();
 }
 
+export function toggleEdificiosEntorno() {
+  const chk = document.getElementById('toggle-edificios-entorno');
+  state.edificiosEntornoVisible = chk ? chk.checked : true;
+  try {
+    localStorage.setItem(STORAGE_KEYS.EDIFICIOS_ENTORNO, String(state.edificiosEntornoVisible));
+  } catch (e) {}
+
+  if (state.map && state.map.getLayer('capa-edificios-entorno')) {
+    state.map.setLayoutProperty(
+      'capa-edificios-entorno',
+      'visibility',
+      state.edificiosEntornoVisible ? 'visible' : 'none'
+    );
+    state.map.triggerRepaint();
+  }
+}
+
 // ==========================================
 // GESTOR DE ESTILOS Y COLAPSO DE PANELES
 // ==========================================
@@ -97,6 +114,9 @@ export function cambiarEstiloMapa(nuevoEstilo) {
   state.map.once('style.load', () => {
     if (state.custom3DLayer && !state.map.getLayer(state.custom3DLayer.id)) {
       state.map.addLayer(state.custom3DLayer);
+    }
+    if (typeof state.configurarEdificiosEntorno === 'function') {
+      state.configurarEdificiosEntorno();
     }
     if (typeof state.reconfigurarCapasGeoJSON === 'function') {
       state.reconfigurarCapasGeoJSON();

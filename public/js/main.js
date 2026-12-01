@@ -60,6 +60,7 @@ import {
   toggleCapa,
   toggleColapsoControlPanel,
   toggleColapsoEstilos,
+  toggleEdificiosEntorno,
   togglePanelMovil,
   verVista2D,
   verVista3D
@@ -84,6 +85,7 @@ Object.assign(window, {
   // Navegación, estilos y paneles UI
   filtrarPorNivel,
   toggleCapa,
+  toggleEdificiosEntorno,
   cambiarEstiloMapa,
   toggleColapsoEstilos,
   toggleColapsoControlPanel,

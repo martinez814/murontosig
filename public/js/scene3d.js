@@ -1,7 +1,7 @@
 // ==========================================
 // ESCENA 3D MAPBOX + THREE.JS (FACHADA E INTERIOR)
 // ==========================================
-import { MAPBOX_ACCESS_TOKEN, MURONTO_CENTER } from './config.js';
+import { MAPBOX_ACCESS_TOKEN, MURONTO_CENTER, STORAGE_KEYS } from './config.js';
 import { state } from './state.js';
 import {
   actualizarTransformacion,
@@ -221,6 +221,132 @@ export function reconfigurarFuentesYCapasGeoJSON() {
   if (typeof equipamientoData !== 'undefined') asegurarCapaOcultaGeoJSON(state.map, 'equipos-source', 'capa-equipos', equipamientoData);
 }
 
+const LAYER_EDIFICIOS_ENTORNO = 'capa-edificios-entorno';
+
+// Polígono base de exclusión inmediata sobre la huella de MÜRÖNTÖ / Torre Humboldt
+const ZONA_EXCLUSION_MURONTO = {
+  type: 'Feature',
+  geometry: {
+    type: 'Polygon',
+    coordinates: [[
+      [-66.87160, 10.45328],
+      [-66.87096, 10.45328],
+      [-66.87096, 10.45272],
+      [-66.87160, 10.45272],
+      [-66.87160, 10.45328]
+    ]]
+  }
+};
+
+// Puntos de muestreo sobre la huella del edificio de trabajo para detectar su ID vectorial exacto
+const PUNTOS_DETECCION_MURONTO = [
+  MURONTO_CENTER,
+  [-66.871235, 10.452995],
+  [-66.871360, 10.453050],
+  [-66.871210, 10.452960]
+];
+
+function puntoEnAnillo(punto, anillo) {
+  if (!Array.isArray(anillo) || anillo.length < 3) return false;
+  const [px, py] = punto;
+  let dentro = false;
+  for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
+    const [xi, yi] = anillo[i];
+    const [xj, yj] = anillo[j];
+    const intersecta = ((yi > py) !== (yj > py)) &&
+      (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-12) + xi);
+    if (intersecta) dentro = !dentro;
+  }
+  return dentro;
+}
+
+function featureContienePunto(feature, punto) {
+  const geom = feature && feature.geometry;
+  if (!geom || !geom.coordinates) return false;
+  if (geom.type === 'Polygon') {
+    return puntoEnAnillo(punto, geom.coordinates[0]);
+  }
+  if (geom.type === 'MultiPolygon') {
+    return geom.coordinates.some(poly => puntoEnAnillo(punto, poly[0]));
+  }
+  return false;
+}
+
+function construirFiltroEdificiosEntorno(excludedIds) {
+  const filtro = [
+    'all',
+    ['any', ['==', ['get', 'extrude'], 'true'], ['==', ['get', 'extrude'], true]],
+    ['!', ['within', ZONA_EXCLUSION_MURONTO]]
+  ];
+  if (Array.isArray(excludedIds) && excludedIds.length > 0) {
+    filtro.push(['!', ['in', ['id'], ['literal', excludedIds]]]);
+  }
+  return filtro;
+}
+
+/** Detecta los IDs del edificio MÜRÖNTÖ en la fuente vectorial y actualiza el filtro de exclusión. */
+export function actualizarFiltroEdificiosEntorno() {
+  const map = state.map;
+  if (!map || !map.getLayer(LAYER_EDIFICIOS_ENTORNO) || !map.getSource('composite')) return;
+
+  try {
+    const features = map.querySourceFeatures('composite', { sourceLayer: 'building' });
+    const idsSet = new Set(state.edificiosExcluidosIds);
+    let huboCambio = false;
+
+    features.forEach(f => {
+      if (f.id === undefined || f.id === null) return;
+      if (PUNTOS_DETECCION_MURONTO.some(pt => featureContienePunto(f, pt))) {
+        if (!idsSet.has(f.id)) {
+          idsSet.add(f.id);
+          huboCambio = true;
+        }
+      }
+    });
+
+    if (huboCambio) {
+      state.edificiosExcluidosIds = Array.from(idsSet);
+    }
+    map.setFilter(LAYER_EDIFICIOS_ENTORNO, construirFiltroEdificiosEntorno(state.edificiosExcluidosIds));
+  } catch (e) {}
+}
+
+/** Configura la capa 3D de edificios del entorno excluyendo el edificio de trabajo MÜRÖNTÖ. */
+export function configurarEdificiosEntorno() {
+  const map = state.map;
+  if (!map || !map.getSource('composite')) return;
+
+  const esOscuro = String(state.estiloMapaActual).includes('dark');
+  const colorEdificio = esOscuro ? '#334155' : '#cbd5e1';
+  const visibility = state.edificiosEntornoVisible ? 'visible' : 'none';
+
+  if (!map.getLayer(LAYER_EDIFICIOS_ENTORNO)) {
+    const beforeId = map.getLayer(custom3DLayer.id) ? custom3DLayer.id : undefined;
+    map.addLayer({
+      id: LAYER_EDIFICIOS_ENTORNO,
+      source: 'composite',
+      'source-layer': 'building',
+      type: 'fill-extrusion',
+      minzoom: 15,
+      filter: construirFiltroEdificiosEntorno(state.edificiosExcluidosIds),
+      layout: { visibility },
+      paint: {
+        'fill-extrusion-color': colorEdificio,
+        'fill-extrusion-height': ['coalesce', ['get', 'height'], 10],
+        'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0],
+        'fill-extrusion-opacity': 0.55,
+        'fill-extrusion-vertical-gradient': true
+      }
+    }, beforeId);
+  } else {
+    map.setPaintProperty(LAYER_EDIFICIOS_ENTORNO, 'fill-extrusion-color', colorEdificio);
+    map.setLayoutProperty(LAYER_EDIFICIOS_ENTORNO, 'visibility', visibility);
+    map.setFilter(LAYER_EDIFICIOS_ENTORNO, construirFiltroEdificiosEntorno(state.edificiosExcluidosIds));
+  }
+
+  actualizarFiltroEdificiosEntorno();
+}
+
 /** Inicializa el mapa Mapbox, capas Three.js, eventos de interacción y sincronización. */
 export function inicializarMapa() {
   mapboxgl.accessToken = MAPBOX_ACCESS_TOKEN;
@@ -238,6 +364,7 @@ export function inicializarMapa() {
   state.map = map;
   state.custom3DLayer = custom3DLayer;
   state.reconfigurarCapasGeoJSON = reconfigurarFuentesYCapasGeoJSON;
+  state.configurarEdificiosEntorno = configurarEdificiosEntorno;
 
   map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), 'top-right');
   map.addControl(new mapboxgl.FullscreenControl(), 'top-right');
@@ -251,8 +378,18 @@ export function inicializarMapa() {
   actualizarTransformacion();
 
   map.on('load', () => {
+    try {
+      const entornoGuardado = localStorage.getItem(STORAGE_KEYS.EDIFICIOS_ENTORNO);
+      if (entornoGuardado !== null) {
+        state.edificiosEntornoVisible = entornoGuardado === 'true';
+        const chkEntorno = document.getElementById('toggle-edificios-entorno');
+        if (chkEntorno) chkEntorno.checked = state.edificiosEntornoVisible;
+      }
+    } catch (e) {}
+
     cargarCalibracionGuardada();
     map.addLayer(custom3DLayer);
+    configurarEdificiosEntorno();
     reconfigurarFuentesYCapasGeoJSON();
     cargarPuntosIniciales();
     inicializarSistemaUsuarios();
@@ -275,6 +412,12 @@ export function inicializarMapa() {
         e.originalEvent.stopPropagation();
         mostrarPopupPunto(e.features[0], e.lngLat);
       });
+    });
+
+    map.on('sourcedata', (e) => {
+      if (e.sourceId === 'composite' && e.isSourceLoaded) {
+        actualizarFiltroEdificiosEntorno();
+      }
     });
 
     map.on('zoom', actualizarTransparenciaPorZoom);

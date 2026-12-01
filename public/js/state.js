@@ -52,6 +52,8 @@ export const state = {
   fachadaExteriorVisible: true,
   modeloInteriorVisible: true,
   modoRayosXAutomatico: true,
+  edificiosEntornoVisible: true,
+  edificiosExcluidosIds: [],
   exteriorMeshes: [],
   currentFachadaOpacity: 1.0,
 

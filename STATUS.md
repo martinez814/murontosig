@@ -1,7 +1,7 @@
 # STATUS.md — Sistema WebGIS 3D (CIDE-MÜRÖNTÖ)
 
-> **Última actualización:** 2026-11-30  
-> **Modo de operación:** `Modo Planificador` (Limpieza de `edificio.geojson` completada; plataforma estable)  
+> **Última actualización:** 2026-12-01  
+> **Modo de operación:** `Modo Planificador` (Edificios 3D del entorno implementados; listo para `git push` a Vercel)  
 > **Metodología:** C://GHOST (regido por `.agents/AGENTS.md`)
 
 ---
@@ -53,10 +53,13 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 - [~] **[GIS-01] Fase 3 — Trazado de espacios estructurales (polígonos):** Descartado por decisión del usuario (se mantiene la gestión mediante puntos espaciales 3D y modelos `.glb`).
 - [x] **[QA-01] Fase 4 — Verificación y optimización de activos:** Añadidos `scripts/verify.mjs` y scripts `verify`/`test` en `package.json`, renombrado `25-11-2026_05-33-48.jpg` sin espacios (con compatibilidad legacy en `visor360.js`), cabeceras de caché en `vercel.json` y `.env.example`.
 - [~] **[VIS-01] Relieve 3D de montañas (`mapbox-dem`):** Implementado y descartado por decisión del usuario (el terreno DEM genera desniveles irregulares bajo el modelo arquitectónico).
+- [x] **[VIS-02] Edificios 3D del entorno (`capa-edificios-entorno`):** Agregada extrusión 3D de edificios vecinos desde fuente `composite` (`building`) debajo de `capa-modelo-3d-real`, con doble filtro de exclusión sobre Torre Humboldt / MÜRÖNTÖ (`within` + detección dinámica de IDs) e interruptor `#toggle-edificios-entorno` en `index.html`.
 
 ---
 
 ## 5. Historial de Cambios
+
+- **2026-12-01 (Edificios del Entorno 3D):** Implementada la capa `capa-edificios-entorno` en `public/js/scene3d.js` para mostrar los edificios vecinos en 3D excluyendo únicamente el edificio de trabajo MÜRÖNTÖ (doble filtro espacial `within` + detección por punto-en-polígono sobre `composite`), soporte por estilo en `ui.js` y control `#toggle-edificios-entorno` en `public/index.html`.
 
 - **2026-11-30 (Limpieza):** Eliminado el archivo legado sin uso `public/data/edificio.geojson` y su entrada en `scripts/verify.mjs`.
 
