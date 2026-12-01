@@ -14,7 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
   <!-- Estilos Personalizados -->
-  <link rel="stylesheet" href="css/main.css?v=39">
+  <link rel="stylesheet" href="css/main.css?v=46">
 </head>
 <body>
 
@@ -381,17 +381,17 @@
           <input type="text" id="puntoDetalle" placeholder="Ej: Analista de Sistemas, Capacidad 6 pers...">
         </div>
 
-        <!-- Vinculación de Foto 360° (Exclusivo Administrador) -->
+        <!-- Vinculación de Fotografía (Exclusivo Administrador) -->
         <div class="form-field">
-          <label for="puntoFoto360">📷 Foto 360° Vinculada (Exclusivo Admin)</label>
+          <label for="puntoFoto360">📷 Fotografía Vinculada (Exclusivo Admin)</label>
           <select id="puntoFoto360" style="width: 100%; padding: 7px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff;">
-            <option value="">(Ninguna / Sin foto 360°)</option>
-            <option value="panoramas/demo360.jpg">📷 Foto 360° (Auditorio / Sala demo360.jpg)</option>
-            <option value="panoramas/25-11-2026_05-33-48.jpg">📷 Foto 360° (25-11-2026_05-33-48.jpg)</option>
-            <option value="panoramas/01-12-2026_05-57-09.jpg">📷 Foto 360° (01-12-2026_05-57-09.jpg)</option>
+            <option value="">(Ninguna / Sin fotografía)</option>
+            <option value="panoramas/demo360.jpg">📷 Fotografía (demo360.jpg)</option>
+            <option value="panoramas/25-11-2026_05-33-48.jpg">📷 Fotografía (25-11-2026_05-33-48.jpg)</option>
+            <option value="panoramas/01-12-2026_05-57-09.jpg">📷 Fotografía (01-12-2026_05-57-09.jpg)</option>
           </select>
           <div style="font-size: 10px; color: #64748b; margin-top: 4px;">
-            Al asignar una foto 360°, solo este punto mostrará el botón "📷 Ver Foto 360°" al hacerle clic.
+            Al asignar una fotografía, solo este punto mostrará el botón "📷 Ver Fotografía" al hacerle clic.
           </div>
         </div>
 
@@ -409,29 +409,29 @@
     </div>
   </div>
 
-  <!-- Modal Visor Inmersivo 360° (Three.js) -->
+  <!-- Modal Visor de Fotografía 2D -->
   <div id="modalVisor360" class="modal-visor-360" style="display: none;">
     <div class="visor-360-header">
       <div class="visor-360-info">
-        <span class="visor-360-badge">📷 VISTA 360° INMERSIVA</span>
-        <h3 id="visor360Titulo">Vista Panorámica</h3>
+        <span class="visor-360-badge">📷 VISOR DE FOTOGRAFÍA</span>
+        <h3 id="visor360Titulo">Fotografía del Espacio</h3>
         <span id="visor360Subtitulo" class="visor-360-sub">Torre Humboldt</span>
       </div>
       <div class="visor-360-controls">
-        <button id="btn360AutoGiro" class="btn-visor-control" title="Pausar / Reanudar giro automático" onclick="toggleAutoGiro360()">🔄 Auto Giro</button>
-        <button id="btn360ZoomIn" class="btn-visor-control" title="Acercar" onclick="ajustarZoom360(-10)">🔍 +</button>
-        <button id="btn360ZoomOut" class="btn-visor-control" title="Alejar" onclick="ajustarZoom360(10)">🔍 -</button>
-        <button class="btn-visor-close" title="Cerrar visor 360°" onclick="cerrarVisor360()">✕ Cerrar</button>
+        <button id="btnResetZoomFoto" class="btn-visor-control" title="Restablecer tamaño original" onclick="restablecerVistaFoto()">↺ Ajustar</button>
+        <button id="btn360ZoomIn" class="btn-visor-control" title="Acercar" onclick="ajustarZoom360(0.25)">🔍 +</button>
+        <button id="btn360ZoomOut" class="btn-visor-control" title="Alejar" onclick="ajustarZoom360(-0.25)">🔍 -</button>
+        <button class="btn-visor-close" title="Cerrar visor" onclick="cerrarVisor360()">✕ Cerrar</button>
       </div>
     </div>
     <div id="canvasContainer360" class="visor-360-canvas-container">
       <div id="visor360Cargando" class="visor-360-loading">
         <div class="visor-spinner"></div>
-        <span>Cargando imagen panorámica 360°...</span>
+        <span>Cargando fotografía...</span>
       </div>
     </div>
     <div class="visor-360-footer-hint">
-      <span>🖱️ Arrastra con el ratón o desliza con el dedo para explorar en 360° • Usa la rueda para hacer zoom</span>
+      <span>🖱️ Usa la rueda o los botones para hacer zoom • Arrastra la imagen ampliada • Esc para cerrar</span>
     </div>
   </div>
 
@@ -509,8 +509,8 @@
   <!-- 1. Cargar Datos Locales del Edificio y Oficinas -->
   <script src="office_data.js?v=37"></script>
 
-  <!-- 2. Cargar Arquitectura Modular ES (Escena 3D, Calibración, Puntos, Auth y Visor 360°) -->
-  <script type="module" src="js/main.js?v=45"></script>
+  <!-- 2. Cargar Arquitectura Modular ES (Escena 3D, Calibración, Puntos, Auth y Visor de Fotos) -->
+  <script type="module" src="js/main.js?v=46"></script>
 
 </body>
 </html>

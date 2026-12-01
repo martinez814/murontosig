@@ -219,7 +219,7 @@ export function mostrarPopupPunto(feature) {
   const botonFoto360Html = foto360 ? `
     <div style="margin-top: 8px;">
       <button class="btn-popup-action" style="width: 100%; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border-color: #0284c7; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 10px; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);" onclick="abrirVisor360('${foto360}', '${prop.nombre}', '${prop.floor}')">
-        📷 Ver Foto 360°
+        📷 Ver Fotografía
       </button>
     </div>
   ` : '';

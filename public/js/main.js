@@ -69,7 +69,7 @@ import {
   abrirVisor360,
   ajustarZoom360,
   cerrarVisor360,
-  toggleAutoGiro360
+  restablecerVistaFoto
 } from './visor360.js';
 
 // Exponer manejadores globales requeridos por atributos HTML (onclick / oninput / onchange)
@@ -133,10 +133,10 @@ Object.assign(window, {
   actualizarOrientacionCamaraPuntos,
   guardarPuntosEnNube,
 
-  // Visor inmersivo 360°
+  // Visor de fotografías 2D
   abrirVisor360,
   cerrarVisor360,
-  toggleAutoGiro360,
+  restablecerVistaFoto,
   ajustarZoom360
 });
 

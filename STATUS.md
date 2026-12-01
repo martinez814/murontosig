@@ -1,7 +1,7 @@
 # STATUS.md — Sistema WebGIS 3D (CIDE-MÜRÖNTÖ)
 
 > **Última actualización:** 2026-12-01  
-> **Modo de operación:** `Modo Planificador` (Nueva panorámica `01-12-2026_05-57-09.jpg` integrada; lista para despliegue)  
+> **Modo de operación:** `Modo Planificador` (Visor actualizado a fotografías 2D; listo para `git push` a Vercel)  
 > **Metodología:** C://GHOST (regido por `.agents/AGENTS.md`)
 
 ---
@@ -27,7 +27,7 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
   - Visor 3D Mapbox + Three.js con modelos independientes de fachada e interior y modo Rayos X.
   - Panel de calibración 3D independiente (`exterior` / `interior`) con persistencia en `localStorage`, Firestore y fallback `data/calibracion.json`.
   - Sistema de roles (`Visitante` / `Administrador`), filtros por nivel (`Todos`, `PB`, `Mezzanina`), buscador con autocompletado y gestor de puntos espaciales.
-  - Visor inmersivo 360° integrado con Three.js y vinculación de fotos panorámicas para administrador.
+  - Visor de fotografías 2D interactivo (zoom, arrastre y ajuste) con vinculación de imágenes para administrador.
   - Barra inspectora de coordenadas en esquina inferior derecha.
 - **Hallazgos críticos resueltos y pendientes:**
   1. **Seguridad (`Resuelto en código`):** Eliminada `ADMIN_PASSWORD_CORRECTA` del cliente e integrado **Firebase Authentication** (`firebase-auth-compat.js` + `firestore.rules`). *Pendiente operativo en Firebase Console:* habilitar proveedor Correo/Contraseña, crear usuario admin y publicar `firestore.rules`.
@@ -58,6 +58,8 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 ---
 
 ## 5. Historial de Cambios
+
+- **2026-12-01 (Visor 2D):** Convertido `public/js/visor360.js` de esfera Three.js 360° a visor nativo de fotografías 2D con zoom (`1x`–`5x`), doble clic, arrastre y tecla `Esc`; actualizadas etiquetas y controles en `public/index.html`, `public/css/main.css`, `public/js/main.js` y `public/js/puntos3d.js`.
 
 - **2026-12-01 (Panoramas 360°):** Integrada nueva imagen panorámica `public/panoramas/01-12-2026_05-57-09.jpg` (renombrada sin espacios desde `01-12-2026 05.57.09.jpg`), añadida al selector `#puntoFoto360` en `public/index.html` y normalizada vía tabla de compatibilidad en `public/js/visor360.js`.
 
