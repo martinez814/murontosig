@@ -61,8 +61,6 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 
 - **2026-12-01 (Visor 2D):** Convertido `public/js/visor360.js` de esfera Three.js 360° a visor nativo de fotografías 2D con zoom (`1x`–`5x`), doble clic, arrastre y tecla `Esc`; actualizadas etiquetas y controles en `public/index.html`, `public/css/main.css`, `public/js/main.js` y `public/js/puntos3d.js`.
 
-- **2026-12-01 (Panoramas 360°):** Integrada nueva imagen panorámica `public/panoramas/01-12-2026_05-57-09.jpg` (renombrada sin espacios desde `01-12-2026 05.57.09.jpg`), añadida al selector `#puntoFoto360` en `public/index.html` y normalizada vía tabla de compatibilidad en `public/js/visor360.js`.
-
 - **2026-12-01 (Edificios del Entorno 3D):** Implementada la capa `capa-edificios-entorno` en `public/js/scene3d.js` para mostrar los edificios vecinos en 3D excluyendo únicamente el edificio de trabajo MÜRÖNTÖ (doble filtro espacial `within` + detección por punto-en-polígono sobre `composite`), soporte por estilo en `ui.js` y control `#toggle-edificios-entorno` en `public/index.html`.
 
 - **2026-11-30 (Limpieza):** Eliminado el archivo legado sin uso `public/data/edificio.geojson` y su entrada en `scripts/verify.mjs`.

@@ -14,8 +14,7 @@ let panStartX = 0;
 let panStartY = 0;
 
 const RUTAS_LEGADAS = {
-  'panoramas/25-11-2026 05.33.48.jpg': 'panoramas/25-11-2026_05-33-48.jpg',
-  'panoramas/01-12-2026 05.57.09.jpg': 'panoramas/01-12-2026_05-57-09.jpg'
+  'panoramas/25-11-2026 05.33.48.jpg': 'panoramas/25-11-2026_05-33-48.jpg'
 };
 
 function aplicarTransformacionImagen() {
