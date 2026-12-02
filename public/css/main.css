@@ -1141,6 +1141,10 @@ body, html {
    ADAPTACIÓN RESPONSIVA MÓVIL (Smartphones y Tablets)
    ========================================== */
 @media (max-width: 768px) {
+  #map {
+    height: 100dvh;
+  }
+
   #control-panel {
     position: absolute;
     top: 14px;

@@ -1,6 +1,6 @@
 # STATUS.md — Sistema WebGIS 3D (CIDE-MÜRÖNTÖ)
 
-> **Última actualización:** 2026-12-01  
+> **Última actualización:** 2026-12-02  
 > **Modo de operación:** `Modo Planificador` (Visor actualizado a fotografías 2D; listo para `git push` a Vercel)  
 > **Metodología:** C://GHOST (regido por `.agents/AGENTS.md`)
 
@@ -58,6 +58,8 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 ---
 
 ## 5. Historial de Cambios
+
+- **2026-12-02 (Visualización móvil):** Ajustado el encuadre inicial y las vistas rápidas para pantallas pequeñas, se prioriza mostrar el interior ocultando la fachada exterior al iniciar en móvil y se usa la altura dinámica del viewport para evitar recortes del mapa.
 
 - **2026-12-01 (Visor 2D):** Convertido `public/js/visor360.js` de esfera Three.js 360° a visor nativo de fotografías 2D con zoom (`1x`–`5x`), doble clic, arrastre y tecla `Esc`; actualizadas etiquetas y controles en `public/index.html`, `public/css/main.css`, `public/js/main.js` y `public/js/puntos3d.js`.
 

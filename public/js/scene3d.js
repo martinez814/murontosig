@@ -350,13 +350,14 @@ export function configurarEdificiosEntorno() {
 /** Inicializa el mapa Mapbox, capas Three.js, eventos de interacción y sincronización. */
 export function inicializarMapa() {
   mapboxgl.accessToken = MAPBOX_ACCESS_TOKEN;
+  const vistaMovil = window.matchMedia('(max-width: 768px)').matches;
 
   const map = new mapboxgl.Map({
     container: 'map',
     style: state.estiloMapaActual,
     center: MURONTO_CENTER,
-    zoom: 19.2,
-    pitch: 55,
+    zoom: vistaMovil ? 18.3 : 19.2,
+    pitch: vistaMovil ? 35 : 55,
     bearing: -15,
     antialias: true
   });
@@ -388,6 +389,11 @@ export function inicializarMapa() {
     } catch (e) {}
 
     cargarCalibracionGuardada();
+    if (vistaMovil) {
+      state.fachadaExteriorVisible = false;
+      const chkFachada = document.getElementById('toggle-fachada-exterior');
+      if (chkFachada) chkFachada.checked = false;
+    }
     map.addLayer(custom3DLayer);
     configurarEdificiosEntorno();
     reconfigurarFuentesYCapasGeoJSON();

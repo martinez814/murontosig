@@ -322,10 +322,11 @@ export function inicializarBuscador() {
 export function verVista3D() {
   autoCerrarPanelEnMovil();
   if (!state.map) return;
+  const vistaMovil = window.matchMedia('(max-width: 768px)').matches;
   state.map.flyTo({
     center: MURONTO_CENTER,
-    zoom: 19.3,
-    pitch: 60,
+    zoom: vistaMovil ? 18.3 : 19.3,
+    pitch: vistaMovil ? 35 : 60,
     bearing: -20,
     speed: 1.2
   });
@@ -334,9 +335,10 @@ export function verVista3D() {
 export function verVista2D() {
   autoCerrarPanelEnMovil();
   if (!state.map) return;
+  const vistaMovil = window.matchMedia('(max-width: 768px)').matches;
   state.map.flyTo({
     center: MURONTO_CENTER,
-    zoom: 19.6,
+    zoom: vistaMovil ? 18.3 : 19.6,
     pitch: 0,
     bearing: 0,
     speed: 1.2
@@ -347,10 +349,11 @@ export function centrarSede() {
   autoCerrarPanelEnMovil();
   filtrarPorNivel('all');
   if (!state.map) return;
+  const vistaMovil = window.matchMedia('(max-width: 768px)').matches;
   state.map.flyTo({
     center: MURONTO_CENTER,
-    zoom: 19.2,
-    pitch: 55,
+    zoom: vistaMovil ? 18.3 : 19.2,
+    pitch: vistaMovil ? 35 : 55,
     bearing: -15,
     speed: 1.2
   });
