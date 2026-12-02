@@ -383,8 +383,8 @@
 
         <!-- Vinculación de Fotografía (Exclusivo Administrador) -->
         <div class="form-field">
-          <label for="puntoFoto360">📷 Fotografía Vinculada (Exclusivo Admin)</label>
-          <select id="puntoFoto360" style="width: 100%; padding: 7px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff;">
+          <label for="puntoFoto2D">📷 Fotografía Vinculada (Exclusivo Admin)</label>
+          <select id="puntoFoto2D" style="width: 100%; padding: 7px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; background: #ffffff;">
             <option value="">(Ninguna / Sin fotografía)</option>
             <option value="panoramas/25-11-2026_05-33-48.jpg">📷 Fotografía (25-11-2026_05-33-48.jpg)</option>
           </select>
@@ -408,27 +408,27 @@
   </div>
 
   <!-- Modal Visor de Fotografía 2D -->
-  <div id="modalVisor360" class="modal-visor-360" style="display: none;">
-    <div class="visor-360-header">
-      <div class="visor-360-info">
-        <span class="visor-360-badge">📷 VISOR DE FOTOGRAFÍA</span>
-        <h3 id="visor360Titulo">Fotografía del Espacio</h3>
-        <span id="visor360Subtitulo" class="visor-360-sub">Torre Humboldt</span>
+  <div id="modalVisor2D" class="modal-visor-2d" style="display: none;">
+    <div class="visor-2d-header">
+      <div class="visor-2d-info">
+        <span class="visor-2d-badge">📷 VISOR DE FOTOGRAFÍA</span>
+        <h3 id="visor2DTitulo">Fotografía del Espacio</h3>
+        <span id="visor2DSubtitulo" class="visor-2d-sub">Torre Humboldt</span>
       </div>
-      <div class="visor-360-controls">
-        <button id="btnResetZoomFoto" class="btn-visor-control" title="Restablecer tamaño original" onclick="restablecerVistaFoto()">↺ Ajustar</button>
-        <button id="btn360ZoomIn" class="btn-visor-control" title="Acercar" onclick="ajustarZoom360(0.25)">🔍 +</button>
-        <button id="btn360ZoomOut" class="btn-visor-control" title="Alejar" onclick="ajustarZoom360(-0.25)">🔍 -</button>
-        <button class="btn-visor-close" title="Cerrar visor" onclick="cerrarVisor360()">✕ Cerrar</button>
+      <div class="visor-2d-controls">
+        <button id="btnResetZoomFoto" class="btn-visor-control" title="Restablecer tamaño original" onclick="restablecerVista2D()">↺ Ajustar</button>
+        <button id="btn2DZoomIn" class="btn-visor-control" title="Acercar" onclick="ajustarZoom2D(0.25)">🔍 +</button>
+        <button id="btn2DZoomOut" class="btn-visor-control" title="Alejar" onclick="ajustarZoom2D(-0.25)">🔍 -</button>
+        <button class="btn-visor-close" title="Cerrar visor" onclick="cerrarVisor2D()">✕ Cerrar</button>
       </div>
     </div>
-    <div id="canvasContainer360" class="visor-360-canvas-container">
-      <div id="visor360Cargando" class="visor-360-loading">
+    <div id="canvasContainer2D" class="visor-2d-canvas-container">
+      <div id="visor2DCargando" class="visor-2d-loading">
         <div class="visor-spinner"></div>
         <span>Cargando fotografía...</span>
       </div>
     </div>
-    <div class="visor-360-footer-hint">
+    <div class="visor-2d-footer-hint">
       <span>🖱️ Usa la rueda o los botones para hacer zoom • Arrastra la imagen ampliada • Esc para cerrar</span>
     </div>
   </div>
@@ -508,7 +508,7 @@
   <script src="office_data.js?v=37"></script>
 
   <!-- 2. Cargar Arquitectura Modular ES (Escena 3D, Calibración, Puntos, Auth y Visor de Fotos) -->
-  <script type="module" src="js/main.js?v=46"></script>
+  <script type="module" src="js/main.js?v=47"></script>
 
 </body>
 </html>

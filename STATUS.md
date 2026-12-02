@@ -8,7 +8,7 @@
 
 ## 1. Propósito del Proyecto
 
-Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **gestión y visualización de los espacios estructurales del edificio** (Sede Torre Humboldt, Prados del Este — CIDE-MÜRÖNTÖ), integrando gemelo digital arquitectónico (fachada e interior por niveles `PB` y `Mezzanina`), georreferenciación de espacios estructurales, puestos/zonas/equipamiento, recorridos panorámicos 360° y administración espacial en tiempo real.
+Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **gestión y visualización de los espacios estructurales del edificio** (Sede Torre Humboldt, Prados del Este — CIDE-MÜRÖNTÖ), integrando gemelo digital arquitectónico (fachada e interior por niveles `PB` y `Mezzanina`), georreferenciación de espacios estructurales, puestos/zonas/equipamiento, fotografías interiores y administración espacial en tiempo real.
 
 ### Decisiones Arquitectónicas Aprobadas (2026-11-26)
 - **Infraestructura:** Despliegue estático en **Vercel** (`outputDirectory: "public"`) + **Firebase** (**Firebase Authentication** + **Cloud Firestore** como fuente de verdad).
@@ -19,7 +19,7 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 ## 2. Estado Actual del Repositorio (Línea Base)
 
 - **Stack técnico observado:**
-  - **Frontend:** HTML5, CSS3 (`public/css/main.css`), JavaScript ES Modules (`public/js/main.js`, `config.js`, `state.js`, `scene3d.js`, `calibracion.js`, `puntos3d.js`, `auth.js`, `ui.js`, `visor360.js`), Mapbox GL JS `v2.15.0`, Three.js `r128` + `GLTFLoader`.
+  - **Frontend:** HTML5, CSS3 (`public/css/main.css`), JavaScript ES Modules (`public/js/main.js`, `config.js`, `state.js`, `scene3d.js`, `calibracion.js`, `puntos3d.js`, `auth.js`, `ui.js`, `visor2d.js`), Mapbox GL JS `v2.15.0`, Three.js `r128` + `GLTFLoader`.
   - **Servidor local auxiliar:** Node.js + Express (`^4.19.2`) en `server.js` (sirve `public/` para desarrollo local; sus endpoints `/api/calibracion` y `/api/puntos` ya no son invocados por `map.js`).
   - **Despliegue / Nube:** `vercel.json` (`outputDirectory: "public"`) y sincronización cliente con Firebase Cloud Firestore (`muronto-webgis`: documentos `edificio/calibracion` y `edificio/puntos`).
   - **Activos espaciales y 3D:** `public/models/edificioM-v1.glb`, `public/models/medidasmetros-v2.glb`, `public/data/calibracion.json`, `public/office_data.js` (actualmente con `features: []`), `public/panoramas/`.
@@ -49,9 +49,9 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 
 - [x] **[SEG-01] Fase 1 — Firebase Auth + Reglas Firestore:** Incorporado `firebase-auth-compat.js` en `public/index.html`, reemplazado login estático por `auth.signInWithEmailAndPassword` + `onAuthStateChanged` y creado `firestore.rules`.
 - [x] **[CLN-01] Fase 1 — Saneamiento de configuración y respaldos:** Eliminado `./calibracion.json` duplicado en raíz, simplificado `server.js` a servidor estático de desarrollo local y respaldada gobernanza en Git.
-- [x] **[ARQ-02] Fase 2 — Modularización de `public/js/map.js`:** Separado el monolito en 9 módulos ES (`config.js`, `state.js`, `scene3d.js`, `calibracion.js`, `puntos3d.js`, `auth.js`, `ui.js`, `visor360.js`, `main.js`) cargados vía `<script type="module">` desde `public/index.html`.
+- [x] **[ARQ-02] Fase 2 — Modularización de `public/js/map.js`:** Separado el monolito en 9 módulos ES (`config.js`, `state.js`, `scene3d.js`, `calibracion.js`, `puntos3d.js`, `auth.js`, `ui.js`, `visor2d.js`, `main.js`) cargados vía `<script type="module">` desde `public/index.html`.
 - [~] **[GIS-01] Fase 3 — Trazado de espacios estructurales (polígonos):** Descartado por decisión del usuario (se mantiene la gestión mediante puntos espaciales 3D y modelos `.glb`).
-- [x] **[QA-01] Fase 4 — Verificación y optimización de activos:** Añadidos `scripts/verify.mjs` y scripts `verify`/`test` en `package.json`, renombrado `25-11-2026_05-33-48.jpg` sin espacios (con compatibilidad legacy en `visor360.js`), cabeceras de caché en `vercel.json` y `.env.example`.
+- [x] **[QA-01] Fase 4 — Verificación y optimización de activos:** Añadidos `scripts/verify.mjs` y scripts `verify`/`test` en `package.json`, renombrado `25-11-2026_05-33-48.jpg` sin espacios (con compatibilidad legacy en `visor2d.js`), cabeceras de caché en `vercel.json` y `.env.example`.
 - [~] **[VIS-01] Relieve 3D de montañas (`mapbox-dem`):** Implementado y descartado por decisión del usuario (el terreno DEM genera desniveles irregulares bajo el modelo arquitectónico).
 - [x] **[VIS-02] Edificios 3D del entorno (`capa-edificios-entorno`):** Agregada extrusión 3D de edificios vecinos desde fuente `composite` (`building`) debajo de `capa-modelo-3d-real`, con doble filtro de exclusión sobre Torre Humboldt / MÜRÖNTÖ (`within` + detección dinámica de IDs) e interruptor `#toggle-edificios-entorno` en `index.html`.
 
@@ -61,7 +61,9 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 
 - **2026-12-02 (Visualización móvil):** Ajustado el encuadre inicial y las vistas rápidas para pantallas pequeñas, se prioriza mostrar el interior ocultando la fachada exterior al iniciar en móvil, se usa la altura dinámica del viewport y se evitan solapamientos de los paneles de cámara, estilos y coordenadas.
 
-- **2026-12-01 (Visor 2D):** Convertido `public/js/visor360.js` de esfera Three.js 360° a visor nativo de fotografías 2D con zoom (`1x`–`5x`), doble clic, arrastre y tecla `Esc`; actualizadas etiquetas y controles en `public/index.html`, `public/css/main.css`, `public/js/main.js` y `public/js/puntos3d.js`.
+- **2026-12-02 (Renombre del visor):** Renombrado el módulo y las referencias de interfaz del visor fotográfico a `visor2d`; se conserva el campo persistido `foto360` para compatibilidad con los puntos ya guardados.
+
+- **2026-12-01 (Visor 2D):** Convertido el módulo anterior `visor360.js` de esfera Three.js 360° a visor nativo de fotografías 2D con zoom (`1x`–`5x`), doble clic, arrastre y tecla `Esc`; actualmente el módulo se llama `visor2d.js`.
 
 - **2026-12-01 (Edificios del Entorno 3D):** Implementada la capa `capa-edificios-entorno` en `public/js/scene3d.js` para mostrar los edificios vecinos en 3D excluyendo únicamente el edificio de trabajo MÜRÖNTÖ (doble filtro espacial `within` + detección por punto-en-polígono sobre `composite`), soporte por estilo en `ui.js` y control `#toggle-edificios-entorno` en `public/index.html`.
 

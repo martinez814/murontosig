@@ -216,9 +216,9 @@ export function mostrarPopupPunto(feature) {
     : `${catTexto}`;
 
   const foto360 = prop.foto360 || '';
-  const botonFoto360Html = foto360 ? `
+  const botonFotoHtml = foto360 ? `
     <div style="margin-top: 8px;">
-      <button class="btn-popup-action" style="width: 100%; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border-color: #0284c7; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 10px; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);" onclick="abrirVisor360('${foto360}', '${prop.nombre}', '${prop.floor}')">
+      <button class="btn-popup-action" style="width: 100%; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border-color: #0284c7; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 10px; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);" onclick="abrirVisor2D('${foto360}', '${prop.nombre}', '${prop.floor}')">
         📷 Ver Fotografía
       </button>
     </div>
@@ -231,7 +231,7 @@ export function mostrarPopupPunto(feature) {
       <div class="popup-subtitle">${subtituloHtml}</div>
       ${prop.detalle ? `<div class="popup-detail">${prop.detalle}</div>` : ''}
       <div class="popup-badge ${badgeClass}">${prop.floor}</div>
-      ${botonFoto360Html}
+      ${botonFotoHtml}
       ${state.usuarioRolActual === 'admin' ? `
         <div style="display: flex; gap: 5px; margin-top: 8px; border-top: 1px solid #e2e8f0; padding-top: 8px;">
           <button class="btn-popup-action" onclick="abrirEditorPunto(${prop.id})">✏️ Editar</button>
@@ -315,8 +315,8 @@ export function abrirModalCrearPunto(coords) {
   document.getElementById('puntoCategoria').value = 'puesto';
   document.getElementById('puntoIcono').value = '💻';
   document.getElementById('puntoCoordsTexto').textContent = `Long: ${coords[0]} | Lat: ${coords[1]}`;
-  const foto360El = document.getElementById('puntoFoto360');
-  if (foto360El) foto360El.value = '';
+  const foto2DEl = document.getElementById('puntoFoto2D');
+  if (foto2DEl) foto2DEl.value = '';
 
   fijarAlturaRapida(elevacionPorDefecto(pisoDefecto));
 
@@ -341,8 +341,8 @@ export function abrirEditorPunto(id) {
   document.getElementById('puntoCategoria').value = punto.categoria;
   document.getElementById('puntoIcono').value = punto.icono || '📍';
   document.getElementById('puntoCoordsTexto').textContent = `Long: ${punto.coords[0]} | Lat: ${punto.coords[1]}`;
-  const foto360El = document.getElementById('puntoFoto360');
-  if (foto360El) foto360El.value = punto.foto360 || '';
+  const foto2DEl = document.getElementById('puntoFoto2D');
+  if (foto2DEl) foto2DEl.value = punto.foto360 || '';
 
   const alt = typeof punto.altitude === 'number' ? punto.altitude : elevacionPorDefecto(punto.floor);
   fijarAlturaRapida(alt);
@@ -443,8 +443,8 @@ export function guardarPuntoModal() {
   const categoria = document.getElementById('puntoCategoria').value;
   const icono = document.getElementById('puntoIcono').value || '📍';
   const detalle = document.getElementById('puntoDetalle').value.trim();
-  const foto360Input = document.getElementById('puntoFoto360');
-  const foto360 = foto360Input ? foto360Input.value.trim() : '';
+  const foto2DInput = document.getElementById('puntoFoto2D');
+  const foto360 = foto2DInput ? foto2DInput.value.trim() : '';
 
   const elevacion = parseFloat(document.getElementById('puntoElevacion').value);
   const altitude = isNaN(elevacion) ? elevacionPorDefecto(floor) : Math.round(elevacion * 10) / 10;

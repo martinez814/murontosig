@@ -66,11 +66,11 @@ import {
   verVista3D
 } from './ui.js';
 import {
-  abrirVisor360,
-  ajustarZoom360,
-  cerrarVisor360,
-  restablecerVistaFoto
-} from './visor360.js';
+  abrirVisor2D,
+  ajustarZoom2D,
+  cerrarVisor2D,
+  restablecerVista2D
+} from './visor2d.js';
 
 // Exponer manejadores globales requeridos por atributos HTML (onclick / oninput / onchange)
 Object.assign(window, {
@@ -134,10 +134,10 @@ Object.assign(window, {
   guardarPuntosEnNube,
 
   // Visor de fotografías 2D
-  abrirVisor360,
-  cerrarVisor360,
-  restablecerVistaFoto,
-  ajustarZoom360
+  abrirVisor2D,
+  cerrarVisor2D,
+  restablecerVista2D,
+  ajustarZoom2D
 });
 
 function arrancarAplicacion() {

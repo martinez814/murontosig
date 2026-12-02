@@ -31,7 +31,7 @@ function aplicarTransformacionImagen() {
 }
 
 function inicializarVisor2D() {
-  const container = document.getElementById('canvasContainer360');
+  const container = document.getElementById('canvasContainer2D');
   if (!container) return;
 
   if (!imgElement) {
@@ -49,12 +49,12 @@ function inicializarVisor2D() {
   container.addEventListener('wheel', (event) => {
     event.preventDefault();
     const step = event.deltaY < 0 ? 0.2 : -0.2;
-    ajustarZoom360(step);
+    ajustarZoom2D(step);
   }, { passive: false });
 
   imgElement.addEventListener('dblclick', () => {
     if (zoomScale > 1.05) {
-      restablecerVistaFoto();
+      restablecerVista2D();
     } else {
       zoomScale = 2.2;
       aplicarTransformacionImagen();
@@ -85,30 +85,30 @@ function inicializarVisor2D() {
   });
 
   document.addEventListener('keydown', (event) => {
-    const modal = document.getElementById('modalVisor360');
+    const modal = document.getElementById('modalVisor2D');
     if (event.key === 'Escape' && modal && modal.style.display !== 'none') {
-      cerrarVisor360();
+      cerrarVisor2D();
     }
   });
 }
 
-export function ajustarZoom360(delta) {
+export function ajustarZoom2D(delta) {
   zoomScale = Math.max(1.0, Math.min(5.0, Math.round((zoomScale + delta) * 100) / 100));
   aplicarTransformacionImagen();
 }
 
-export function restablecerVistaFoto() {
+export function restablecerVista2D() {
   zoomScale = 1.0;
   panX = 0;
   panY = 0;
   aplicarTransformacionImagen();
 }
 
-export function abrirVisor360(urlImagen, titulo, subtitulo) {
-  const modal = document.getElementById('modalVisor360');
-  const titElem = document.getElementById('visor360Titulo');
-  const subElem = document.getElementById('visor360Subtitulo');
-  const loading = document.getElementById('visor360Cargando');
+export function abrirVisor2D(urlImagen, titulo, subtitulo) {
+  const modal = document.getElementById('modalVisor2D');
+  const titElem = document.getElementById('visor2DTitulo');
+  const subElem = document.getElementById('visor2DSubtitulo');
+  const loading = document.getElementById('visor2DCargando');
 
   if (!modal) return;
 
@@ -121,7 +121,7 @@ export function abrirVisor360(urlImagen, titulo, subtitulo) {
 
   modal.style.display = 'flex';
   inicializarVisor2D();
-  restablecerVistaFoto();
+  restablecerVista2D();
 
   const rutaRaw = String(urlImagen || '');
   const urlNormalizada = encodeURI(RUTAS_LEGADAS[rutaRaw] || rutaRaw);
@@ -132,13 +132,13 @@ export function abrirVisor360(urlImagen, titulo, subtitulo) {
   imgElement.onload = () => {
     if (loading) loading.style.display = 'none';
     imgElement.style.display = 'block';
-    restablecerVistaFoto();
+    restablecerVista2D();
   };
 
   imgElement.onerror = () => {
     console.error('Error al cargar fotografía:', urlNormalizada);
     if (loading) {
-      loading.innerHTML = '<span style="color: #f87171; text-align: center; padding: 20px;">⚠️ No se pudo cargar la fotografía. Verifica que el archivo exista en public/panoramas/</span><button class="btn-visor-control" style="margin-top: 10px;" onclick="cerrarVisor360()">Volver al mapa</button>';
+      loading.innerHTML = '<span style="color: #f87171; text-align: center; padding: 20px;">⚠️ No se pudo cargar la fotografía. Verifica que el archivo exista en public/panoramas/</span><button class="btn-visor-control" style="margin-top: 10px;" onclick="cerrarVisor2D()">Volver al mapa</button>';
       loading.style.display = 'flex';
     }
   };
@@ -146,8 +146,8 @@ export function abrirVisor360(urlImagen, titulo, subtitulo) {
   imgElement.src = urlNormalizada;
 }
 
-export function cerrarVisor360() {
-  const modal = document.getElementById('modalVisor360');
+export function cerrarVisor2D() {
+  const modal = document.getElementById('modalVisor2D');
   if (modal) modal.style.display = 'none';
   isDragging = false;
   if (imgElement) {
