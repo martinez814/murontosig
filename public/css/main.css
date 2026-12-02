@@ -1165,6 +1165,10 @@ body, html {
 
   /* Ocultar barra inferior de coordenadas en móvil para ganar espacio táctil */
   #coords-bar {
+    display: none !important;
+  }
+
+  #control-panel:not(.collapsed) ~ #map-styles-panel {
     display: none;
   }
 
