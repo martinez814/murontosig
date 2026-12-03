@@ -59,7 +59,9 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 
 ## 5. Historial de Cambios
 
-- **2026-12-02 (Visualización móvil):** Ajustado el encuadre inicial y las vistas rápidas para pantallas pequeñas, se prioriza mostrar el interior ocultando la fachada exterior al iniciar en móvil, se usa la altura dinámica del viewport y se evitan solapamientos de los paneles de cámara, estilos y coordenadas.
+- **2026-12-03 (Vista sur-sureste y fachada):** Orientadas al sur-sureste la cámara inicial y las vistas 3D/Centrar, alejado el zoom inicial para ampliar la fachada y mantenidos ocultos inicialmente los marcadores de puestos, salas y equipos. La vista 2D conserva el norte arriba.
+
+- **2026-12-02 (Visualización móvil):** Ajustado el encuadre inicial y las vistas rápidas para pantallas pequeñas, se usa la altura dinámica del viewport y se evitan solapamientos de los paneles de cámara, estilos y coordenadas.
 
 - **2026-12-02 (Renombre del visor):** Renombrado el módulo y las referencias de interfaz del visor fotográfico a `visor2d`; se conserva el campo persistido `foto360` para compatibilidad con los puntos ya guardados.
 

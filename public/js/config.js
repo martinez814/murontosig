@@ -6,6 +6,9 @@ export const MAPBOX_ACCESS_TOKEN = 'pk.eyJ1IjoibWFydGluZXpraiIsImEiOiJjbXcyMnRib
 
 // Coordenada Central exacta de MÜRÖNTÖ (Prados del Este - Torre Humboldt)
 export const MURONTO_CENTER = [-66.871326, 10.453025];
+export const DEFAULT_MAP_BEARING = 157.5;
+export const DEFAULT_MAP_ZOOM_DESKTOP = 18.8;
+export const DEFAULT_MAP_ZOOM_MOBILE = 18.0;
 
 export const firebaseConfig = {
   apiKey: "AIzaSyBsmmXzXUXXKDGDcISKfGA7beOizFrxIo4",

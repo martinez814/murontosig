@@ -1,7 +1,14 @@
 // ==========================================
 // ESCENA 3D MAPBOX + THREE.JS (FACHADA E INTERIOR)
 // ==========================================
-import { MAPBOX_ACCESS_TOKEN, MURONTO_CENTER, STORAGE_KEYS } from './config.js';
+import {
+  DEFAULT_MAP_BEARING,
+  DEFAULT_MAP_ZOOM_DESKTOP,
+  DEFAULT_MAP_ZOOM_MOBILE,
+  MAPBOX_ACCESS_TOKEN,
+  MURONTO_CENTER,
+  STORAGE_KEYS
+} from './config.js';
 import { state } from './state.js';
 import {
   actualizarTransformacion,
@@ -356,9 +363,9 @@ export function inicializarMapa() {
     container: 'map',
     style: state.estiloMapaActual,
     center: MURONTO_CENTER,
-    zoom: vistaMovil ? 18.3 : 19.2,
-    pitch: vistaMovil ? 35 : 55,
-    bearing: -15,
+    zoom: vistaMovil ? DEFAULT_MAP_ZOOM_MOBILE : DEFAULT_MAP_ZOOM_DESKTOP,
+    pitch: 55,
+    bearing: DEFAULT_MAP_BEARING,
     antialias: true
   });
 
@@ -389,11 +396,6 @@ export function inicializarMapa() {
     } catch (e) {}
 
     cargarCalibracionGuardada();
-    if (vistaMovil) {
-      state.fachadaExteriorVisible = false;
-      const chkFachada = document.getElementById('toggle-fachada-exterior');
-      if (chkFachada) chkFachada.checked = false;
-    }
     map.addLayer(custom3DLayer);
     configurarEdificiosEntorno();
     reconfigurarFuentesYCapasGeoJSON();

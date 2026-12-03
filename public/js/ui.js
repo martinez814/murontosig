@@ -1,7 +1,13 @@
 // ==========================================
 // CONTROLES DE INTERFAZ, BUSCADOR, ESTILOS Y CÁMARAS
 // ==========================================
-import { MURONTO_CENTER, STORAGE_KEYS } from './config.js';
+import {
+  DEFAULT_MAP_BEARING,
+  DEFAULT_MAP_ZOOM_DESKTOP,
+  DEFAULT_MAP_ZOOM_MOBILE,
+  MURONTO_CENTER,
+  STORAGE_KEYS
+} from './config.js';
 import { state } from './state.js';
 import { actualizarTransformacion, actualizarTransparenciaPorZoom } from './calibracion.js';
 import {
@@ -262,7 +268,7 @@ export function seleccionarResultado(id) {
     center: item.coords,
     zoom: 20.5,
     pitch: 60,
-    bearing: -15,
+    bearing: DEFAULT_MAP_BEARING,
     essential: true,
     speed: 1.2
   });
@@ -325,9 +331,9 @@ export function verVista3D() {
   const vistaMovil = window.matchMedia('(max-width: 768px)').matches;
   state.map.flyTo({
     center: MURONTO_CENTER,
-    zoom: vistaMovil ? 18.3 : 19.3,
-    pitch: vistaMovil ? 35 : 60,
-    bearing: -20,
+    zoom: vistaMovil ? DEFAULT_MAP_ZOOM_MOBILE : DEFAULT_MAP_ZOOM_DESKTOP,
+    pitch: vistaMovil ? 55 : 60,
+    bearing: DEFAULT_MAP_BEARING,
     speed: 1.2
   });
 }
@@ -338,7 +344,7 @@ export function verVista2D() {
   const vistaMovil = window.matchMedia('(max-width: 768px)').matches;
   state.map.flyTo({
     center: MURONTO_CENTER,
-    zoom: vistaMovil ? 18.3 : 19.6,
+    zoom: vistaMovil ? DEFAULT_MAP_ZOOM_MOBILE : 19.6,
     pitch: 0,
     bearing: 0,
     speed: 1.2
@@ -352,9 +358,9 @@ export function centrarSede() {
   const vistaMovil = window.matchMedia('(max-width: 768px)').matches;
   state.map.flyTo({
     center: MURONTO_CENTER,
-    zoom: vistaMovil ? 18.3 : 19.2,
-    pitch: vistaMovil ? 35 : 55,
-    bearing: -15,
+    zoom: vistaMovil ? DEFAULT_MAP_ZOOM_MOBILE : DEFAULT_MAP_ZOOM_DESKTOP,
+    pitch: 55,
+    bearing: DEFAULT_MAP_BEARING,
     speed: 1.2
   });
 }
