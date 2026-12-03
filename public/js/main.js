@@ -19,7 +19,6 @@ import {
   ajustarRotacion,
   cambiarOpacidadManual,
   cargarCalibracionGuardada,
-  copiarPosicionExteriorAInterior,
   guardarCalibracion,
   restablecerCalibracion,
   seleccionarModeloCalibrar,
@@ -98,7 +97,6 @@ Object.assign(window, {
 
   // Calibración 3D y Rayos X
   seleccionarModeloCalibrar,
-  copiarPosicionExteriorAInterior,
   ajustarRotacion,
   ajustarInclinacion,
   ajustarOffsetX,

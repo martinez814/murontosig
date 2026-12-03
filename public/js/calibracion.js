@@ -124,7 +124,6 @@ export function seleccionarModeloCalibrar(tipo) {
   const tabExt = document.getElementById('tabExterior');
   const tabInt = document.getElementById('tabInterior');
   const infoEl = document.getElementById('calibrandoInfo');
-  const btnCopiar = document.getElementById('btnCopiarExterior');
 
   if (tabExt) tabExt.classList.toggle('active', tipo === 'exterior');
   if (tabInt) tabInt.classList.toggle('active', tipo === 'interior');
@@ -143,28 +142,7 @@ export function seleccionarModeloCalibrar(tipo) {
     }
   }
 
-  if (btnCopiar) {
-    btnCopiar.style.display = tipo === 'interior' ? 'block' : 'none';
-  }
-
   sincronizarSlidersUI();
-}
-
-export function copiarPosicionExteriorAInterior() {
-  state.calibInterior = { ...state.calibExterior };
-  sincronizarSlidersUI();
-  actualizarTransformacion();
-  autoGuardarLocal();
-  if (state.map) state.map.triggerRepaint();
-
-  const btnCopiar = document.getElementById('btnCopiarExterior');
-  if (btnCopiar) {
-    const originalText = btnCopiar.textContent;
-    btnCopiar.textContent = '✓ ¡Copiado de Fachada!';
-    setTimeout(() => {
-      btnCopiar.textContent = originalText;
-    }, 1500);
-  }
 }
 
 export function sincronizarSlidersUI() {
