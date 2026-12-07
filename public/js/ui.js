@@ -351,20 +351,6 @@ export function verVista2D() {
   });
 }
 
-export function centrarSede() {
-  autoCerrarPanelEnMovil();
-  filtrarPorNivel('all');
-  if (!state.map) return;
-  const vistaMovil = window.matchMedia('(max-width: 768px)').matches;
-  state.map.flyTo({
-    center: MURONTO_CENTER,
-    zoom: vistaMovil ? DEFAULT_MAP_ZOOM_MOBILE : DEFAULT_MAP_ZOOM_DESKTOP,
-    pitch: 55,
-    bearing: DEFAULT_MAP_BEARING,
-    speed: 1.2
-  });
-}
-
 export function actualizarTextoCoordenadas(lngLat, prefijo = 'Longitud') {
   const lng = lngLat.lng.toFixed(6);
   const lat = lngLat.lat.toFixed(6);

@@ -51,7 +51,6 @@ import { inicializarMapa } from './scene3d.js';
 import {
   autoCerrarPanelEnMovil,
   cambiarEstiloMapa,
-  centrarSede,
   filtrarPorNivel,
   inicializarBarraCoordenadas,
   inicializarBuscador,
@@ -93,7 +92,6 @@ Object.assign(window, {
   seleccionarResultado,
   verVista3D,
   verVista2D,
-  centrarSede,
 
   // Calibración 3D y Rayos X
   seleccionarModeloCalibrar,
