@@ -1,7 +1,10 @@
-Modelos 3D de MÜRÖNTÖ:
+Modelos GLB de MÜRÖNTÖ:
 
-1. Fachada Exterior:
-   mi-proyecto-webgis/public/models/edificioM-v1.glb
+1. Fachada exterior:
+   piramidefachada_final-v1.glb
 
-2. Estructura Interior:
-   mi-proyecto-webgis/public/models/medidasmetros-v2.glb
+2. Estructura interior (planta baja y mezzanina):
+   pisos_planta_baja_mezzanina-v1.glb
+
+Las cargas se configuran en public/js/scene3d.js. Las calibraciones exterior e interior
+se mantienen independientes.

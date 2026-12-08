@@ -209,8 +209,8 @@ export function aplicarRolUsuario(rol) {
     }
     if (seccionAdmin) seccionAdmin.style.display = 'block';
     if (seccionCalib) seccionCalib.style.display = 'block';
-    if (lblFachada) lblFachada.textContent = '🏛️ Fachada Exterior (edificioM-v1)';
-    if (lblInterior) lblInterior.textContent = '🚪 Estructura Interior (medidasmetros-v2)';
+    if (lblFachada) lblFachada.textContent = '🏛️ Fachada Exterior (piramidefachada_final)';
+    if (lblInterior) lblInterior.textContent = '🚪 Estructura Interior (pisos_planta_baja_mezzanina)';
     sincronizarSlidersUI();
   } else {
     if (roleText) {

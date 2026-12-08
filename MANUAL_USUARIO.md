@@ -2,7 +2,7 @@
 
 ## 1. Propósito
 
-La aplicación permite explorar en un mapa el edificio CIDE-MÜRÖNTÖ / Torre Humboldt, consultar sus modelos de fachada e interior y localizar puntos de interés como puestos, salas y equipos. El acceso de visitante es de solo lectura; las herramientas de edición se muestran al iniciar sesión como administrador.
+La aplicación permite explorar los modelos 3D de fachada e interior del edificio CIDE-MÜRÖNTÖ / Torre Humboldt y localizar puntos de interés como puestos, salas y equipos. El acceso de visitante es de solo lectura; las herramientas de edición se muestran al iniciar sesión como administrador.
 
 ## 2. Ingresar al sistema
 
@@ -44,12 +44,10 @@ Los marcadores de puestos, salas y equipos empiezan ocultos para despejar la vis
 
 En **Capas Visibles** puedes activar o desactivar:
 
-- **Fachada Exterior:** modelo exterior del edificio.
-- **Estructura Interior:** modelo interior.
+- **Fachada Exterior** y **Estructura Interior:** modelos 3D independientes del edificio.
 - **Puestos de Trabajo**, **Salas y Zonas Comunes**, **Equipos y Servicios:** marcadores de puntos, ocultos al iniciar.
-- **Edificios del Entorno 3D:** edificios vecinos del mapa.
 
-Los controles de fachada, interior y entorno afectan a sus modelos/capas. Las casillas de puestos, salas y equipos controlan sus marcadores 3D.
+**Edificios del Entorno 3D** se activa o desactiva en **Capas base**, debajo de los estilos del mapa. Los cambios de estilo no cambian su preferencia. Las casillas de puestos, salas y equipos controlan sus marcadores 3D.
 
 ## 7. Transparencia de la fachada
 
@@ -99,7 +97,7 @@ Abre la ficha del punto y usa **Editar**, **Mover** o **Borrar**. Para moverlo, 
 4. Pulsa **Guardar Calibración (Nube)** para sincronizar la configuración con Firestore.
 5. **Restablecer Posición Guardada** vuelve a la base guardada localmente; si no existe, usa los valores iniciales del proyecto.
 
-La calibración de fachada e interior es independiente.
+La calibración de fachada e interior es independiente. Si una nueva versión de un modelo no coincide con su posición, ajusta sus controles y guarda la calibración.
 
 ## 11. Guardado y disponibilidad
 

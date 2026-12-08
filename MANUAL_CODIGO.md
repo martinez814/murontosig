@@ -22,7 +22,7 @@ No se necesita compilar el frontend. Los módulos se cargan desde `public/index.
 | `public/js/main.js` | Punto de entrada; importa módulos, expone los manejadores HTML e inicia la aplicación. |
 | `public/js/config.js` | Token/configuración de Mapbox y Firebase, coordenadas, cámara inicial, claves de almacenamiento y valores iniciales. |
 | `public/js/state.js` | Estado compartido, calibración y restauración inicial desde `localStorage`. |
-| `public/js/scene3d.js` | Inicializa Mapbox, capas GeoJSON, Three.js y carga `models/edificioM-v1.glb` y `models/medidasmetros-v2.glb`. |
+| `public/js/scene3d.js` | Inicializa Mapbox, capas GeoJSON y carga `piramidefachada_final-v1.glb` y `pisos_planta_baja_mezzanina-v1.glb` en grupos Three.js independientes. |
 | `public/js/calibracion.js` | Transformaciones de modelos, transparencia Rayos X y persistencia/sincronización de calibración. |
 | `public/js/puntos3d.js` | Carga, renderiza, busca, crea, edita, mueve y elimina puntos; sincronización con Firestore. |
 | `public/js/ui.js` | Filtros de pisos, buscador, estilos del mapa, paneles, cámaras y coordenadas. |
@@ -32,7 +32,7 @@ No se necesita compilar el frontend. Los módulos se cargan desde `public/index.
 | `public/office_data.js` | Colecciones GeoJSON locales iniciales e índice de búsqueda; actualmente vacíos por defecto. |
 | `public/data/calibracion.json` | Valores de calibración de respaldo. |
 | `public/data/recorrido-oficina-muronto-pb.json` | Secuencia ordenada de imágenes, títulos y descripciones para llegar a la recepción de MÜRÖNTÖ en planta baja. |
-| `public/models/` | Modelos GLB y nota de activos. |
+| `public/models/` | Modelos GLB de fachada exterior e interior y nota de activos. |
 | `public/panoramas/` | Fotografías para los puntos y activos optimizados del recorrido interior. |
 | `firestore.rules` | Reglas de lectura/escritura de Firestore. |
 | `server.js` | Servidor Express local; no es el backend de producción. |
@@ -43,7 +43,7 @@ No se necesita compilar el frontend. Los módulos se cargan desde `public/index.
 
 1. `main.js` espera `DOMContentLoaded` si es necesario.
 2. Carga calibración local, crea el mapa y prepara buscador, coordenadas y roles.
-3. Cuando Mapbox termina de cargar, `scene3d.js` añade modelos/capas y carga los puntos.
+3. Cuando Mapbox termina de cargar, `scene3d.js` añade los modelos GLB a grupos Three.js independientes y carga los puntos.
 4. `puntos3d.js` toma puntos primero de `localStorage`; si no hay una colección válida, importa las colecciones locales de `office_data.js`.
 5. Si Firebase está disponible, los listeners de Firestore actualizan puntos y calibración en vivo.
 
@@ -87,12 +87,14 @@ Después de cambiar HTML o módulos, ejecuta la verificación antes de publicar.
 
 Modifica `DEFAULT_MAP_BEARING`, `DEFAULT_MAP_ZOOM_DESKTOP` y `DEFAULT_MAP_ZOOM_MOBILE` en `public/js/config.js`. Las vistas iniciales y rápidas consumen estos valores desde `scene3d.js` y `ui.js`. La vista 2D conserva `bearing: 0`.
 
-### Cambiar el modelo
+### Cambiar los modelos
 
-1. Coloca el archivo GLB en `public/models/`.
-2. Cambia la ruta correspondiente en `public/js/scene3d.js`.
-3. Actualiza el nombre en `public/models/LEEME.txt` y en las etiquetas administrativas si aplica.
-4. Ejecuta `npm test` y revisa el modelo localmente.
+1. Coloca los nuevos archivos GLB en `public/models/`.
+2. Actualiza las rutas en `public/js/scene3d.js`, asignando cada escena al grupo Three.js exterior o interior.
+3. Ajusta las etiquetas administrativas en `public/js/auth.js` y `public/js/calibracion.js`.
+4. Actualiza `public/models/LEEME.txt`, ejecuta `npm test` y revisa los modelos localmente.
+
+Los grupos Three.js y los controles de calibración exterior e interior son independientes.
 
 Si el GLB usa compresión Draco, el `GLTFLoader` actual no tiene un `DRACOLoader` configurado; el modelo deberá exportarse sin Draco o añadirse soporte explícito al cargador.
 

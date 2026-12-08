@@ -83,75 +83,74 @@ export const custom3DLayer = {
     interiorLight.position.set(0, 5, 0);
     this.scene.add(interiorLight);
 
-    const loader = new THREE.GLTFLoader();
-    loader.load(
-      'models/edificioM-v1.glb',
+    const loaderExterior = new THREE.GLTFLoader();
+    loaderExterior.load(
+      'models/piramidefachada_final-v1.glb',
       (gltf) => {
         state.gltfModelScene = gltf.scene;
 
         const bbox = new THREE.Box3().setFromObject(state.gltfModelScene);
         const center = bbox.getCenter(new THREE.Vector3());
         const size = bbox.getSize(new THREE.Vector3());
-
         state.gltfModelScene.position.set(-center.x, -bbox.min.y, -center.z);
         state.grupoExterior.add(state.gltfModelScene);
 
         state.exteriorMeshes = [];
         state.gltfModelScene.traverse((child) => {
-          if (child.isMesh) {
-            if (Array.isArray(child.material)) {
-              child.material = child.material.map(m => m.clone());
-              child.material.forEach(m => { m.transparent = true; m.needsUpdate = true; });
-            } else if (child.material) {
-              child.material = child.material.clone();
-              child.material.transparent = true;
-              child.material.needsUpdate = true;
-            }
-            state.exteriorMeshes.push(child);
+          if (!child.isMesh) return;
+
+          if (Array.isArray(child.material)) {
+            child.material = child.material.map(material => material.clone());
+            child.material.forEach(material => {
+              material.transparent = true;
+              material.needsUpdate = true;
+            });
+          } else if (child.material) {
+            child.material = child.material.clone();
+            child.material.transparent = true;
+            child.material.needsUpdate = true;
           }
+          state.exteriorMeshes.push(child);
         });
 
-        console.log('✓ Fachada exterior edificioM-v1.glb cargada:', size);
+        console.log('✓ Fachada exterior piramidefachada_final-v1.glb cargada:', size);
         actualizarTransformacion();
         actualizarTransparenciaPorZoom();
         this.map.triggerRepaint();
       },
       undefined,
       (error) => {
-        console.warn('Aviso al cargar fachada exterior:', error);
+        console.error('No se pudo cargar la fachada exterior piramidefachada_final-v1.glb:', error);
       }
     );
 
     const loaderInterior = new THREE.GLTFLoader();
     loaderInterior.load(
-      'models/medidasmetros-v2.glb',
-      (gltfInt) => {
-        state.gltfInteriorScene = gltfInt.scene;
+      'models/pisos_planta_baja_mezzanina-v1.glb',
+      (gltf) => {
+        state.gltfInteriorScene = gltf.scene;
 
-        const bboxInt = new THREE.Box3().setFromObject(state.gltfInteriorScene);
-        const centerInt = bboxInt.getCenter(new THREE.Vector3());
-        const sizeInt = bboxInt.getSize(new THREE.Vector3());
-
-        state.gltfInteriorScene.position.set(-centerInt.x, -bboxInt.min.y, -centerInt.z);
+        const bbox = new THREE.Box3().setFromObject(state.gltfInteriorScene);
+        const center = bbox.getCenter(new THREE.Vector3());
+        const size = bbox.getSize(new THREE.Vector3());
+        state.gltfInteriorScene.position.set(-center.x, -bbox.min.y, -center.z);
 
         state.gltfInteriorScene.traverse((child) => {
-          if (child.isMesh) {
-            if (Array.isArray(child.material)) {
-              child.material.forEach(m => { m.side = THREE.DoubleSide; });
-            } else if (child.material) {
-              child.material.side = THREE.DoubleSide;
-            }
-          }
+          if (!child.isMesh) return;
+          const materials = Array.isArray(child.material) ? child.material : [child.material];
+          materials.filter(Boolean).forEach(material => {
+            material.side = THREE.DoubleSide;
+          });
         });
 
         state.grupoInterior.add(state.gltfInteriorScene);
-        console.log('✓ Estructura interior medidasmetros-v2.glb cargada exitosamente:', sizeInt);
+        console.log('✓ Estructura interior pisos_planta_baja_mezzanina-v1.glb cargada:', size);
         actualizarTransformacion();
         this.map.triggerRepaint();
       },
       undefined,
-      () => {
-        console.info('Aviso: Coloca tu archivo en public/models/medidasmetros-v2.glb para ver el interior.');
+      (error) => {
+        console.error('No se pudo cargar la estructura interior pisos_planta_baja_mezzanina-v1.glb:', error);
       }
     );
   },

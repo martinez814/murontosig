@@ -1,7 +1,7 @@
 # STATUS.md — Sistema WebGIS 3D (CIDE-MÜRÖNTÖ)
 
-> **Última actualización:** 2026-12-02  
-> **Modo de operación:** `Modo Planificador` (Visor actualizado a fotografías 2D; listo para `git push` a Vercel)  
+> **Última actualización:** 2026-12-08
+> **Modo de operación:** Nuevos modelos GLB de fachada e interior integrados y verificados localmente; publicación pendiente.
 > **Metodología:** C://GHOST (regido por `.agents/AGENTS.md`)
 
 ---
@@ -22,9 +22,9 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
   - **Frontend:** HTML5, CSS3 (`public/css/main.css`), JavaScript ES Modules (`public/js/main.js`, `config.js`, `state.js`, `scene3d.js`, `calibracion.js`, `puntos3d.js`, `auth.js`, `ui.js`, `visor2d.js`), Mapbox GL JS `v2.15.0`, Three.js `r128` + `GLTFLoader`.
   - **Servidor local auxiliar:** Node.js + Express (`^4.19.2`) en `server.js` (sirve `public/` para desarrollo local; sus endpoints `/api/calibracion` y `/api/puntos` ya no son invocados por `map.js`).
   - **Despliegue / Nube:** `vercel.json` (`outputDirectory: "public"`) y sincronización cliente con Firebase Cloud Firestore (`muronto-webgis`: documentos `edificio/calibracion` y `edificio/puntos`).
-  - **Activos espaciales y 3D:** `public/models/edificioM-v1.glb`, `public/models/medidasmetros-v2.glb`, `public/data/calibracion.json`, `public/office_data.js` (actualmente con `features: []`), `public/panoramas/`.
+  - **Activos espaciales y 3D:** `public/models/piramidefachada_final-v1.glb`, `public/models/pisos_planta_baja_mezzanina-v1.glb`, `public/data/calibracion.json`, `public/office_data.js` (actualmente con `features: []`) y `public/panoramas/`.
 - **Funcionalidades base ya presentes (verificadas en código y `git log`):**
-  - Visor 3D Mapbox + Three.js con modelos independientes de fachada e interior y modo Rayos X.
+  - Mapa 3D Mapbox + Three.js con los modelos independientes de fachada e interior y modo Rayos X.
   - Panel de calibración 3D independiente (`exterior` / `interior`) con persistencia en `localStorage`, Firestore y fallback `data/calibracion.json`.
   - Sistema de roles (`Visitante` / `Administrador`), filtros por nivel (`Todos`, `PB`, `Mezzanina`), buscador con autocompletado y gestor de puntos espaciales.
   - Visor de fotografías 2D interactivo (zoom, arrastre y ajuste) con vinculación de imágenes para administrador.
@@ -38,6 +38,8 @@ Desarrollar un **Sistema de Información Geográfica (WebGIS 3D)** para la **ges
 ---
 
 ## 3. Tarea Activa
+
+- **2026-12-08:** Integrados los nuevos modelos de fachada (`piramidefachada_final-v1.glb`) e interior (`pisos_planta_baja_mezzanina-v1.glb`) en sus grupos Three.js y controles de calibración independientes.
 
 - **[OPS-01] Despliegue final y pruebas en vivo:**
   - Todas las fases técnicas base (Fases 1, 2 y 4) están completadas y verificadas con `npm run verify`.

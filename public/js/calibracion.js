@@ -130,12 +130,12 @@ export function seleccionarModeloCalibrar(tipo) {
 
   if (infoEl) {
     if (tipo === 'exterior') {
-      infoEl.textContent = 'Ajustando: 🏛️ Fachada Exterior (edificioM-v1)';
+      infoEl.textContent = 'Ajustando: 🏛️ Fachada Exterior (piramidefachada_final)';
       infoEl.style.background = '#dbeafe';
       infoEl.style.color = '#1e40af';
       infoEl.style.borderColor = '#bfdbfe';
     } else {
-      infoEl.textContent = 'Ajustando: 🚪 Estructura Interior (medidasmetros-v2)';
+      infoEl.textContent = 'Ajustando: 🚪 Estructura Interior (pisos_planta_baja_mezzanina)';
       infoEl.style.background = '#fef3c7';
       infoEl.style.color = '#92400e';
       infoEl.style.borderColor = '#fde68a';
