@@ -1,0 +1,83 @@
+{
+  "id": "oficina-muronto-planta-baja",
+  "title": "Oficina MÜRÖNTÖ · Planta baja",
+  "start": "Entrada principal de La Pirámide",
+  "destination": "Recepción de MÜRÖNTÖ",
+  "steps": [
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/01-entrada-piramide-1.jpg",
+      "title": "Entrada de La Pirámide · 1 de 5",
+      "caption": "Comienza en el acceso principal de La Pirámide."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/02-entrada-piramide-2.jpg",
+      "title": "Entrada de La Pirámide · 2 de 5",
+      "caption": "Continúa siguiendo las imágenes hacia el interior."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/03-entrada-piramide-3.jpg",
+      "title": "Entrada de La Pirámide · 3 de 5",
+      "caption": "Sigue el trayecto fotografiado."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/04-entrada-piramide-4.jpg",
+      "title": "Entrada de La Pirámide · 4 de 5",
+      "caption": "Avanza hacia el pasillo que conduce a vigilancia."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/05-entrada-piramide-5.jpg",
+      "title": "Entrada de La Pirámide · 5 de 5",
+      "caption": "Continúa hasta el pasillo interior."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/06-pasillo-1.jpg",
+      "title": "Pasillo · 1 de 2",
+      "caption": "Sigue el pasillo hacia la recepción de vigilancia."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/07-pasillo-2.jpg",
+      "title": "Pasillo · 2 de 2",
+      "caption": "Continúa hasta el punto de vigilancia."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/08-recepcion-vigilancia.jpg",
+      "title": "Recepción de vigilancia",
+      "caption": "Pasa por la recepción de vigilancia."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/09-escaleras.jpg",
+      "title": "Escaleras",
+      "caption": "Sube por las escaleras hacia el piso mezzanina."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/10-mezzanina-pasillo-1.jpg",
+      "title": "Mezzanina · Pasillo 1 de 3",
+      "caption": "Al llegar a mezzanina, continúa por el pasillo."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/11-mezzanina-pasillo-2.jpg",
+      "title": "Mezzanina · Pasillo 2 de 3",
+      "caption": "Sigue el trayecto indicado por las fotografías."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/12-mezzanina-pasillo-3.jpg",
+      "title": "Mezzanina · Pasillo 3 de 3",
+      "caption": "Continúa hacia el pasillo de MÜRÖNTÖ."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/13-pasillo-muronto.jpg",
+      "title": "Pasillo de MÜRÖNTÖ",
+      "caption": "Sigue el pasillo hacia la oficina."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/14-entrada-muronto.jpg",
+      "title": "Entrada de MÜRÖNTÖ",
+      "caption": "Dirígete a la entrada de MÜRÖNTÖ."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-muronto-pb/15-recepcion-muronto.jpg",
+      "title": "Recepción de MÜRÖNTÖ",
+      "caption": "Llegaste a la recepción de MÜRÖNTÖ, Mezzanina."
+    }
+  ]
+}

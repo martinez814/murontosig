@@ -69,6 +69,7 @@ import {
   cerrarVisor2D,
   restablecerVista2D
 } from './visor2d.js';
+import { inicializarRecorridoInterior } from './recorridoInterior.js';
 
 // Exponer manejadores globales requeridos por atributos HTML (onclick / oninput / onchange)
 Object.assign(window, {
@@ -139,6 +140,7 @@ Object.assign(window, {
 function arrancarAplicacion() {
   cargarCalibracionGuardada();
   inicializarMapa();
+  inicializarRecorridoInterior();
   inicializarBuscador();
   inicializarBarraCoordenadas();
   inicializarSistemaUsuarios();

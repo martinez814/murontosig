@@ -14,7 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
   <!-- Estilos Personalizados -->
-  <link rel="stylesheet" href="css/main.css?v=47">
+  <link rel="stylesheet" href="css/main.css?v=48">
 </head>
 <body>
 
@@ -72,6 +72,14 @@
         <button class="level-btn" data-level="PB" onclick="filtrarPorNivel('PB')">PB</button>
         <button class="level-btn" data-level="Mezzanina" onclick="filtrarPorNivel('Mezzanina')">Mezzanina</button>
       </div>
+    </div>
+
+    <div class="guided-tour-card">
+      <div class="section-title">Recorrido Guiado</div>
+      <p>Desde la entrada principal hasta la recepción de MÜRÖNTÖ, planta baja.</p>
+      <button id="btnIniciarRecorridoInterior" class="btn-action guided-tour-button" type="button">
+        🎬 Ver cómo llegar a MÜRÖNTÖ
+      </button>
     </div>
 
     <!-- Gestor y Editor de Puntos Espaciales (Exclusivo Administrador) -->
@@ -428,6 +436,45 @@
     </div>
   </div>
 
+  <!-- Recorrido interior ilustrado -->
+  <div id="modalRecorridoInterior" class="tour-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourSubtitle" aria-busy="false">
+    <div class="tour-dialog">
+      <header class="tour-header">
+        <div class="tour-heading">
+          <span class="tour-badge">RECORRIDO INTERIOR</span>
+          <h2 id="tourTitle">Oficina MÜRÖNTÖ · Planta baja</h2>
+          <p id="tourSubtitle">Entrada principal → Recepción de MÜRÖNTÖ</p>
+        </div>
+        <button id="tourClose" class="btn-visor-close" type="button" aria-label="Cerrar recorrido">✕ Cerrar</button>
+      </header>
+      <main class="tour-main">
+        <div class="tour-photo-stage">
+          <img id="tourPhoto" class="tour-photo" alt="" hidden>
+          <div id="tourLoading" class="tour-loading" role="status">Preparando el recorrido…</div>
+          <div id="tourError" class="tour-error" role="alert" hidden></div>
+        </div>
+        <div class="tour-step-info">
+          <div class="tour-step-heading">
+            <span id="tourStepCount">Paso 1 de 15</span>
+            <h3 id="tourStepTitle">Entrada de La Pirámide · 1 de 5</h3>
+          </div>
+          <p id="tourStepCaption">Comienza en el acceso principal de La Pirámide.</p>
+        </div>
+      </main>
+      <footer class="tour-controls">
+        <div class="tour-progress-track" aria-hidden="true">
+          <div id="tourProgressBar" class="tour-progress-bar"></div>
+        </div>
+        <input id="tourTimeline" class="tour-timeline" type="range" min="0" max="14" value="0" aria-label="Avance del recorrido">
+        <div class="tour-buttons">
+          <button id="tourPrevious" class="btn-visor-control" type="button" disabled>◀ Anterior</button>
+          <button id="tourPlayPause" class="btn-visor-control active" type="button">▶ Reproducir</button>
+          <button id="tourNext" class="btn-visor-control" type="button">Siguiente ▶</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
   <!-- Ventana de Inicio Institucional / Acceso al Sistema -->
   <div id="loginOverlay" class="login-overlay" style="display: none;">
     <div class="login-card">
@@ -503,7 +550,7 @@
   <script src="office_data.js?v=37"></script>
 
   <!-- 2. Cargar Arquitectura Modular ES (Escena 3D, Calibración, Puntos, Auth y Visor de Fotos) -->
-  <script type="module" src="js/main.js?v=49"></script>
+  <script type="module" src="js/main.js?v=50"></script>
 
 </body>
 </html>

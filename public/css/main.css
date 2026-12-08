@@ -297,6 +297,34 @@ body, html {
   box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
 }
 
+.guided-tour-card {
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.guided-tour-card p {
+  margin: 0 0 8px;
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.guided-tour-button {
+  width: 100%;
+  min-height: 36px;
+  color: #ffffff;
+  background: #0f766e;
+  border-color: #0f766e;
+}
+
+.guided-tour-button:hover {
+  color: #ffffff;
+  background: #115e59;
+  border-color: #115e59;
+}
+
 /* Alternador de Capas (Toggles) */
 .layers-list {
   display: flex;
@@ -1409,6 +1437,181 @@ body, html {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(2, 6, 23, 0.96);
+  color: #ffffff;
+}
+
+.tour-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  height: min(94vh, 900px);
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.tour-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: rgba(15, 23, 42, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tour-heading h2 {
+  margin: 3px 0 2px;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.tour-heading p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.tour-badge {
+  color: #5eead4;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.tour-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tour-photo-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 12px;
+  background: #020617;
+}
+
+.tour-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.tour-photo[hidden],
+.tour-loading[hidden],
+.tour-error[hidden] {
+  display: none !important;
+}
+
+.tour-loading,
+.tour-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #cbd5e1;
+  font-size: 13px;
+  text-align: center;
+}
+
+.tour-error {
+  color: #fca5a5;
+}
+
+.tour-step-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 18px;
+  background: #111c31;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tour-step-heading {
+  flex: 0 0 auto;
+}
+
+.tour-step-heading span {
+  color: #5eead4;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tour-step-heading h3 {
+  margin: 3px 0 0;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.tour-step-info p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 12px;
+  text-align: right;
+}
+
+.tour-controls {
+  padding: 10px 18px 14px;
+  background: #0f172a;
+}
+
+.tour-progress-track {
+  height: 4px;
+  overflow: hidden;
+  background: #334155;
+  border-radius: 9999px;
+}
+
+.tour-progress-bar {
+  width: 0;
+  height: 100%;
+  background: #2dd4bf;
+  transition: width 0.2s ease;
+}
+
+.tour-timeline {
+  display: block;
+  width: 100%;
+  margin: 8px 0 10px;
+  accent-color: #2dd4bf;
+  cursor: pointer;
+}
+
+.tour-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tour-buttons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 @media (max-width: 768px) {
   .visor-2d-header {
     top: 8px;
@@ -1428,5 +1631,54 @@ body, html {
     text-align: center;
     font-size: 10px;
     bottom: 10px;
+  }
+
+  .tour-overlay {
+    padding: 0;
+  }
+
+  .tour-dialog {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tour-header {
+    align-items: flex-start;
+    padding: 10px 12px;
+  }
+
+  .tour-heading h2 {
+    font-size: 15px;
+  }
+
+  .tour-step-info {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 12px;
+  }
+
+  .tour-step-heading h3 {
+    font-size: 12px;
+  }
+
+  .tour-step-info p {
+    text-align: left;
+  }
+
+  .tour-controls {
+    padding: 8px 12px 12px;
+  }
+
+  .tour-buttons {
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .tour-buttons button {
+    padding: 6px 8px;
+    font-size: 10px;
   }
 }

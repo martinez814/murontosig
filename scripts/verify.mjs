@@ -110,7 +110,8 @@ function checkJsonFiles() {
   const jsonPaths = [
     'package.json',
     'vercel.json',
-    'public/data/calibracion.json'
+    'public/data/calibracion.json',
+    'public/data/recorrido-oficina-muronto-pb.json'
   ];
 
   for (const rel of jsonPaths) {
@@ -132,8 +133,27 @@ function checkAssetsAndSecurity() {
   const expectedAssets = [
     'public/css/main.css',
     'public/office_data.js',
-    'public/data/calibracion.json'
+    'public/data/calibracion.json',
+    'public/data/recorrido-oficina-muronto-pb.json'
   ];
+
+  try {
+    const routePath = path.join(PUBLIC_DIR, 'data', 'recorrido-oficina-muronto-pb.json');
+    const route = JSON.parse(fs.readFileSync(routePath, 'utf8'));
+    if (!Array.isArray(route.steps) || route.steps.length === 0) {
+      fail('El recorrido interior debe tener al menos un paso con fotografía');
+    } else {
+      for (const step of route.steps) {
+        if (typeof step.image !== 'string' || typeof step.title !== 'string') {
+          fail('Cada paso del recorrido interior debe tener imagen y título');
+          continue;
+        }
+        expectedAssets.push(path.join('public', step.image));
+      }
+    }
+  } catch (err) {
+    fail(`No se pudo validar el recorrido interior: ${err.message}`);
+  }
 
   for (const m of html.matchAll(/value="(panoramas\/[^"]+)"/g)) {
     expectedAssets.push(path.join('public', m[1]));
