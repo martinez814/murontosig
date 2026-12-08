@@ -26,11 +26,13 @@ Si no aparece el formulario de administrador o el inicio de sesión falla, el se
 
 ## 4. Recorrido guiado a la oficina
 
-En **Recorrido Guiado**, pulsa **Ver cómo llegar a MÜRÖNTÖ** para abrir una secuencia fotográfica desde la entrada principal de La Pirámide hasta la recepción de MÜRÖNTÖ, planta baja. El recorrido tiene 15 pasos y pasa por vigilancia, las escaleras y los pasillos de mezzanina.
+La ventana del recorrido permanece oculta al abrir la página. En **Recorrido Guiado**, pulsa **Ver cómo llegar a MÜRÖNTÖ** para mostrar el reproductor compacto debajo de **Capas del Mapa**. La secuencia fotográfica recorre los 15 pasos desde la entrada principal de La Pirámide hasta la recepción de MÜRÖNTÖ, planta baja, pasando por vigilancia, las escaleras y los pasillos de mezzanina.
 
+- El recorrido comienza automáticamente en la ventana pequeña. El usuario decide si lo deja ahí o pulsa **Ampliar** para verlo a pantalla completa. **Volver** regresa al panel compacto y conserva el paso actual.
+- **Ocultar** quita el panel compacto. Para volver a iniciar el recorrido desde el principio, pulsa **Ver cómo llegar a MÜRÖNTÖ**.
 - La secuencia se reproduce automáticamente; usa **Pausar** y **Reproducir** para controlarla.
 - Usa **Anterior**, **Siguiente** o la barra de avance para cambiar de paso.
-- También puedes usar las flechas del teclado. Pulsa **Cerrar** o `Esc` para volver al mapa.
+- También puedes usar las flechas del teclado. Pulsa **Volver** o `Esc` para regresar al panel derecho.
 
 ## 5. Buscar espacios y cambiar de piso
 

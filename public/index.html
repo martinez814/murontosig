@@ -14,7 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
   <!-- Estilos Personalizados -->
-  <link rel="stylesheet" href="css/main.css?v=48">
+  <link rel="stylesheet" href="css/main.css?v=50">
 </head>
 <body>
 
@@ -242,64 +242,109 @@
   </aside>
 
   <!-- Panel Flotante de Estilos y Capas de Visualización (Lado Derecho) -->
-  <aside id="map-styles-panel" class="map-styles-panel">
-    <div class="styles-panel-header" onclick="toggleColapsoEstilos()" title="Clic para minimizar o expandir">
-      <div class="styles-header-title">
-        <span class="styles-icon">🗺️</span>
-        <span>Capas del Mapa</span>
+  <div id="right-side-panels" class="right-side-panels">
+    <aside id="map-styles-panel" class="map-styles-panel">
+      <div class="styles-panel-header" onclick="toggleColapsoEstilos()" title="Clic para minimizar o expandir">
+        <div class="styles-header-title">
+          <span class="styles-icon">🗺️</span>
+          <span>Capas del Mapa</span>
+        </div>
+        <button id="btnColapsarEstilos" class="btn-collapse-styles" title="Minimizar panel">▲</button>
       </div>
-      <button id="btnColapsarEstilos" class="btn-collapse-styles" title="Minimizar panel">▲</button>
-    </div>
 
-    <div id="stylesListBody" class="styles-list-body">
-      <div class="styles-group-label">Capas base</div>
-      <div class="style-buttons-grid">
-        <!-- Opción 1: Mapa Claro (Institucional por Defecto) -->
-        <button class="style-card-btn active" data-style="mapbox://styles/mapbox/light-v11" onclick="cambiarEstiloMapa('mapbox://styles/mapbox/light-v11', this)">
-          <div class="style-badge-icon">☀️</div>
-          <div class="style-info">
-            <span class="style-name">Claro</span>
-            <span class="style-desc">Institucional / Arquitectura</span>
-          </div>
-          <span class="style-check">✓</span>
-        </button>
+      <div id="stylesListBody" class="styles-list-body">
+        <div class="styles-group-label">Capas base</div>
+        <div class="style-buttons-grid">
+          <!-- Opción 1: Mapa Claro (Institucional por Defecto) -->
+          <button class="style-card-btn active" data-style="mapbox://styles/mapbox/light-v11" onclick="cambiarEstiloMapa('mapbox://styles/mapbox/light-v11', this)">
+            <div class="style-badge-icon">☀️</div>
+            <div class="style-info">
+              <span class="style-name">Claro</span>
+              <span class="style-desc">Institucional / Arquitectura</span>
+            </div>
+            <span class="style-check">✓</span>
+          </button>
 
-        <!-- Opción 2: Modo Nocturno (Dark) -->
-        <button class="style-card-btn" data-style="mapbox://styles/mapbox/dark-v11" onclick="cambiarEstiloMapa('mapbox://styles/mapbox/dark-v11', this)">
-          <div class="style-badge-icon">🌙</div>
-          <div class="style-info">
-            <span class="style-name">Oscuro</span>
-            <span class="style-desc">Alto contraste nocturno</span>
-          </div>
-          <span class="style-check">✓</span>
-        </button>
+          <!-- Opción 2: Modo Nocturno (Dark) -->
+          <button class="style-card-btn" data-style="mapbox://styles/mapbox/dark-v11" onclick="cambiarEstiloMapa('mapbox://styles/mapbox/dark-v11', this)">
+            <div class="style-badge-icon">🌙</div>
+            <div class="style-info">
+              <span class="style-name">Oscuro</span>
+              <span class="style-desc">Alto contraste nocturno</span>
+            </div>
+            <span class="style-check">✓</span>
+          </button>
 
-        <!-- Opción 3: Calles y Vías (Streets) -->
-        <button class="style-card-btn" data-style="mapbox://styles/mapbox/streets-v12" onclick="cambiarEstiloMapa('mapbox://styles/mapbox/streets-v12', this)">
-          <div class="style-badge-icon">🛣️</div>
-          <div class="style-info">
-            <span class="style-name">Calles</span>
-            <span class="style-desc">Trazado vial y urbano</span>
-          </div>
-          <span class="style-check">✓</span>
-        </button>
+          <!-- Opción 3: Calles y Vías (Streets) -->
+          <button class="style-card-btn" data-style="mapbox://styles/mapbox/streets-v12" onclick="cambiarEstiloMapa('mapbox://styles/mapbox/streets-v12', this)">
+            <div class="style-badge-icon">🛣️</div>
+            <div class="style-info">
+              <span class="style-name">Calles</span>
+              <span class="style-desc">Trazado vial y urbano</span>
+            </div>
+            <span class="style-check">✓</span>
+          </button>
 
-        <!-- Opción 4: Relieve y Terreno (Outdoors) -->
-        <button class="style-card-btn" data-style="mapbox://styles/mapbox/outdoors-v12" onclick="cambiarEstiloMapa('mapbox://styles/mapbox/outdoors-v12', this)">
-          <div class="style-badge-icon">⛰️</div>
-          <div class="style-info">
-            <span class="style-name">Relieve</span>
-            <span class="style-desc">Topografía y curvas</span>
-          </div>
-          <span class="style-check">✓</span>
-        </button>
+          <!-- Opción 4: Relieve y Terreno (Outdoors) -->
+          <button class="style-card-btn" data-style="mapbox://styles/mapbox/outdoors-v12" onclick="cambiarEstiloMapa('mapbox://styles/mapbox/outdoors-v12', this)">
+            <div class="style-badge-icon">⛰️</div>
+            <div class="style-info">
+              <span class="style-name">Relieve</span>
+              <span class="style-desc">Topografía y curvas</span>
+            </div>
+            <span class="style-check">✓</span>
+          </button>
+        </div>
+        <label class="layer-toggle">
+          <span>🏙️ Edificios del Entorno 3D</span>
+          <input type="checkbox" id="toggle-edificios-entorno" checked onchange="toggleEdificiosEntorno()">
+        </label>
       </div>
-      <label class="layer-toggle">
-        <span>🏙️ Edificios del Entorno 3D</span>
-        <input type="checkbox" id="toggle-edificios-entorno" checked onchange="toggleEdificiosEntorno()">
-      </label>
+    </aside>
+
+    <!-- El recorrido aparece en su propio panel al pulsar el botón del recorrido -->
+    <div id="modalRecorridoInterior" class="tour-overlay tour-mini-mode" style="display: none;" role="region" aria-modal="false" aria-labelledby="tourTitle" aria-describedby="tourSubtitle" aria-busy="false">
+      <div class="tour-dialog">
+        <header class="tour-header">
+          <div class="tour-heading">
+            <span class="tour-badge">RECORRIDO INTERIOR</span>
+            <h2 id="tourTitle">Oficina MÜRÖNTÖ · Planta baja</h2>
+            <p id="tourSubtitle">Entrada principal → Recepción de MÜRÖNTÖ</p>
+          </div>
+          <div class="tour-header-actions">
+            <button id="tourExpand" class="btn-visor-control" type="button" aria-label="Ampliar recorrido" title="Ampliar recorrido">⛶</button>
+            <button id="tourMiniHide" class="btn-visor-control" type="button" aria-label="Ocultar recorrido" title="Ocultar ventana">✕</button>
+            <button id="tourClose" class="btn-visor-close" type="button" aria-label="Volver a la ventana pequeña">↙ Volver</button>
+          </div>
+        </header>
+        <main class="tour-main">
+          <div class="tour-photo-stage">
+            <img id="tourPhoto" class="tour-photo" alt="" hidden>
+            <div id="tourLoading" class="tour-loading" role="status">Preparando el recorrido…</div>
+            <div id="tourError" class="tour-error" role="alert" hidden></div>
+          </div>
+          <div class="tour-step-info">
+            <div class="tour-step-heading">
+              <span id="tourStepCount">Paso 1 de 15</span>
+              <h3 id="tourStepTitle">Entrada de La Pirámide · 1 de 5</h3>
+            </div>
+            <p id="tourStepCaption">Comienza en el acceso principal de La Pirámide.</p>
+          </div>
+        </main>
+        <footer class="tour-controls">
+          <div class="tour-progress-track" aria-hidden="true">
+            <div id="tourProgressBar" class="tour-progress-bar"></div>
+          </div>
+          <input id="tourTimeline" class="tour-timeline" type="range" min="0" max="14" value="0" aria-label="Avance del recorrido" disabled>
+          <div class="tour-buttons">
+            <button id="tourPrevious" class="btn-visor-control" type="button" disabled aria-label="Paso anterior">◀ Anterior</button>
+            <button id="tourPlayPause" class="btn-visor-control active" type="button" disabled>▶ Reproducir</button>
+            <button id="tourNext" class="btn-visor-control" type="button" disabled aria-label="Paso siguiente">Siguiente ▶</button>
+          </div>
+        </footer>
+      </div>
     </div>
-  </aside>
+  </div>
 
   <!-- Banner flotante de modo activo -->
   <div id="editorBanner" class="editor-banner" style="display: none;">
@@ -436,45 +481,6 @@
     </div>
   </div>
 
-  <!-- Recorrido interior ilustrado -->
-  <div id="modalRecorridoInterior" class="tour-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourSubtitle" aria-busy="false">
-    <div class="tour-dialog">
-      <header class="tour-header">
-        <div class="tour-heading">
-          <span class="tour-badge">RECORRIDO INTERIOR</span>
-          <h2 id="tourTitle">Oficina MÜRÖNTÖ · Planta baja</h2>
-          <p id="tourSubtitle">Entrada principal → Recepción de MÜRÖNTÖ</p>
-        </div>
-        <button id="tourClose" class="btn-visor-close" type="button" aria-label="Cerrar recorrido">✕ Cerrar</button>
-      </header>
-      <main class="tour-main">
-        <div class="tour-photo-stage">
-          <img id="tourPhoto" class="tour-photo" alt="" hidden>
-          <div id="tourLoading" class="tour-loading" role="status">Preparando el recorrido…</div>
-          <div id="tourError" class="tour-error" role="alert" hidden></div>
-        </div>
-        <div class="tour-step-info">
-          <div class="tour-step-heading">
-            <span id="tourStepCount">Paso 1 de 15</span>
-            <h3 id="tourStepTitle">Entrada de La Pirámide · 1 de 5</h3>
-          </div>
-          <p id="tourStepCaption">Comienza en el acceso principal de La Pirámide.</p>
-        </div>
-      </main>
-      <footer class="tour-controls">
-        <div class="tour-progress-track" aria-hidden="true">
-          <div id="tourProgressBar" class="tour-progress-bar"></div>
-        </div>
-        <input id="tourTimeline" class="tour-timeline" type="range" min="0" max="14" value="0" aria-label="Avance del recorrido">
-        <div class="tour-buttons">
-          <button id="tourPrevious" class="btn-visor-control" type="button" disabled>◀ Anterior</button>
-          <button id="tourPlayPause" class="btn-visor-control active" type="button">▶ Reproducir</button>
-          <button id="tourNext" class="btn-visor-control" type="button">Siguiente ▶</button>
-        </div>
-      </footer>
-    </div>
-  </div>
-
   <!-- Ventana de Inicio Institucional / Acceso al Sistema -->
   <div id="loginOverlay" class="login-overlay" style="display: none;">
     <div class="login-card">
@@ -550,7 +556,7 @@
   <script src="office_data.js?v=37"></script>
 
   <!-- 2. Cargar Arquitectura Modular ES (Escena 3D, Calibración, Puntos, Auth y Visor de Fotos) -->
-  <script type="module" src="js/main.js?v=51"></script>
+  <script type="module" src="js/main.js?v=54"></script>
 
 </body>
 </html>

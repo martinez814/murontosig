@@ -28,7 +28,7 @@ No se necesita compilar el frontend. Los módulos se cargan desde `public/index.
 | `public/js/ui.js` | Filtros de pisos, buscador, estilos del mapa, paneles, cámaras y coordenadas. |
 | `public/js/auth.js` | Inicio de sesión visitante/administrador y cambio de permisos visibles en la interfaz. |
 | `public/js/visor2d.js` | Visor de fotografías con zoom, arrastre y cierre con `Esc`. |
-| `public/js/recorridoInterior.js` | Reproducción del recorrido interior por pasos fotográficos, temporizador, controles, teclado y cierre. |
+| `public/js/recorridoInterior.js` | Carga y reproducción del recorrido interior, controles de pasos y temporizador; alterna el mismo reproductor entre el panel compacto de capas y la vista ampliada. |
 | `public/office_data.js` | Colecciones GeoJSON locales iniciales e índice de búsqueda; actualmente vacíos por defecto. |
 | `public/data/calibracion.json` | Valores de calibración de respaldo. |
 | `public/data/recorrido-oficina-muronto-pb.json` | Secuencia ordenada de imágenes, títulos y descripciones para llegar a la recepción de MÜRÖNTÖ en planta baja. |
@@ -48,6 +48,8 @@ No se necesita compilar el frontend. Los módulos se cargan desde `public/index.
 5. Si Firebase está disponible, los listeners de Firestore actualizan puntos y calibración en vivo.
 
 Los documentos de Firestore usados por el frontend son `edificio/puntos` y `edificio/calibracion`.
+
+`#right-side-panels` organiza dos tarjetas independientes en el lado derecho: `#map-styles-panel` para las capas y el reproductor compacto debajo. El reproductor empieza oculto y solo se muestra al pulsar `#btnIniciarRecorridoInterior`. Al ampliarlo, `recorridoInterior.js` mueve ese mismo elemento a `document.body`; al volver, lo devuelve al contenedor derecho. Así se conservan un único estado de paso y un único temporizador.
 
 ## 4. Ejecutar localmente
 

@@ -67,9 +67,11 @@ function actualizarControles() {
     playButton.textContent = reproduciendo
       ? '⏸ Pausar'
       : (total && indicePaso === total - 1 ? '↻ Repetir' : '▶ Reproducir');
+    playButton.disabled = !total;
   }
   if (previousButton) previousButton.disabled = indicePaso <= 0;
   if (nextButton) nextButton.disabled = !total || indicePaso >= total - 1;
+  if (timeline) timeline.disabled = !total;
   if (timeline && total) {
     timeline.max = String(total - 1);
     timeline.value = String(indicePaso);
@@ -169,6 +171,53 @@ function cambiarPaso(delta) {
   }
 }
 
+function ampliarRecorrido() {
+  const modal = obtenerElemento('modalRecorridoInterior');
+  if (!modal) return;
+
+  document.body.appendChild(modal);
+  modal.classList.remove('tour-mini-mode');
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.style.display = 'flex';
+
+  const closeButton = obtenerElemento('tourClose');
+  if (closeButton) closeButton.focus();
+}
+
+function mostrarRecorridoCompacto() {
+  const modal = obtenerElemento('modalRecorridoInterior');
+  const panel = obtenerElemento('right-side-panels');
+  if (!modal || !panel) return;
+
+  panel.appendChild(modal);
+  modal.classList.add('tour-mini-mode');
+  modal.setAttribute('role', 'region');
+  modal.setAttribute('aria-modal', 'false');
+  modal.style.display = 'flex';
+
+  const controlPanel = obtenerElemento('control-panel');
+  if (window.innerWidth <= 768 && controlPanel && !controlPanel.classList.contains('collapsed') &&
+      typeof window.toggleColapsoControlPanel === 'function') {
+    window.toggleColapsoControlPanel(true);
+  }
+
+  const expandButton = obtenerElemento('tourExpand');
+  if (expandButton) expandButton.focus();
+}
+
+function ocultarRecorrido() {
+  const modal = obtenerElemento('modalRecorridoInterior');
+  const startButton = obtenerElemento('btnIniciarRecorridoInterior');
+  solicitudReproduccion += 1;
+  pausarRecorrido();
+  if (modal) modal.style.display = 'none';
+  if (startButton) {
+    startButton.disabled = false;
+    startButton.focus();
+  }
+}
+
 async function abrirRecorrido() {
   const modal = obtenerElemento('modalRecorridoInterior');
   const title = obtenerElemento('tourTitle');
@@ -182,7 +231,7 @@ async function abrirRecorrido() {
   if (!modal) return;
   pausarRecorrido();
   if (startButton) startButton.disabled = true;
-  modal.style.display = 'flex';
+  mostrarRecorridoCompacto();
   modal.setAttribute('aria-busy', 'true');
   if (photo) photo.hidden = true;
   if (error) error.hidden = true;
@@ -200,8 +249,6 @@ async function abrirRecorrido() {
     }
     modal.setAttribute('aria-busy', 'false');
     mostrarPaso(0);
-    const closeButton = obtenerElemento('tourClose');
-    if (closeButton) closeButton.focus();
     reproducirRecorrido();
   } catch (errorCarga) {
     if (solicitud !== solicitudReproduccion) return;
@@ -211,18 +258,6 @@ async function abrirRecorrido() {
     if (solicitud === solicitudReproduccion && startButton) {
       startButton.disabled = false;
     }
-  }
-}
-
-function cerrarRecorrido() {
-  const modal = obtenerElemento('modalRecorridoInterior');
-  const startButton = obtenerElemento('btnIniciarRecorridoInterior');
-  solicitudReproduccion += 1;
-  pausarRecorrido();
-  if (modal) modal.style.display = 'none';
-  if (startButton) {
-    startButton.disabled = false;
-    startButton.focus();
   }
 }
 
@@ -237,6 +272,8 @@ function alternarReproduccion() {
 function inicializarEventosRecorrido() {
   const startButton = obtenerElemento('btnIniciarRecorridoInterior');
   const closeButton = obtenerElemento('tourClose');
+  const expandButton = obtenerElemento('tourExpand');
+  const hideButton = obtenerElemento('tourMiniHide');
   const previousButton = obtenerElemento('tourPrevious');
   const nextButton = obtenerElemento('tourNext');
   const playButton = obtenerElemento('tourPlayPause');
@@ -245,7 +282,9 @@ function inicializarEventosRecorrido() {
 
   if (!startButton || !modal) return;
   startButton.addEventListener('click', abrirRecorrido);
-  if (closeButton) closeButton.addEventListener('click', cerrarRecorrido);
+  if (closeButton) closeButton.addEventListener('click', mostrarRecorridoCompacto);
+  if (expandButton) expandButton.addEventListener('click', ampliarRecorrido);
+  if (hideButton) hideButton.addEventListener('click', ocultarRecorrido);
   if (previousButton) previousButton.addEventListener('click', () => cambiarPaso(-1));
   if (nextButton) nextButton.addEventListener('click', () => cambiarPaso(1));
   if (playButton) playButton.addEventListener('click', alternarReproduccion);
@@ -261,13 +300,16 @@ function inicializarEventosRecorrido() {
   }
 
   modal.addEventListener('click', event => {
-    if (event.target === modal) cerrarRecorrido();
+    if (event.target === modal && !modal.classList.contains('tour-mini-mode')) {
+      mostrarRecorridoCompacto();
+    }
   });
   document.addEventListener('keydown', event => {
-    if (modal.style.display === 'none') return;
-    if (event.target === timeline) return;
+    if (modal.style.display === 'none' || modal.classList.contains('tour-mini-mode')) return;
+    if (event.target === timeline ||
+        (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
     if (event.key === 'Escape') {
-      cerrarRecorrido();
+      mostrarRecorridoCompacto();
     } else if (event.key === 'ArrowLeft') {
       cambiarPaso(-1);
     } else if (event.key === 'ArrowRight') {

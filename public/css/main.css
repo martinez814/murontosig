@@ -996,12 +996,26 @@ body, html {
 /* ==========================================
    PANEL FLOTANTE DE ESTILOS DE MAPA (Lado Derecho)
    ========================================== */
-.map-styles-panel {
+.right-side-panels {
   position: absolute;
   top: 16px;
   right: 54px;
   z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   width: 220px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+.map-styles-panel {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
   background: var(--bg-panel);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1020,9 +1034,9 @@ body, html {
 }
 
 .map-styles-panel.collapsed {
-  width: auto;
+  width: 220px;
   padding: 8px 14px;
-  border-radius: 9999px;
+  border-radius: 12px;
 }
 
 .map-styles-panel.collapsed:hover {
@@ -1196,7 +1210,7 @@ body, html {
     display: none !important;
   }
 
-  #control-panel:not(.collapsed) ~ #map-styles-panel {
+  #control-panel:not(.collapsed) ~ #right-side-panels {
     display: none;
   }
 
@@ -1206,16 +1220,21 @@ body, html {
   }
 
   /* Panel derecho de estilos en móvil */
-  .map-styles-panel {
+  .right-side-panels {
     top: auto;
     bottom: 20px;
     right: 14px;
     width: 190px;
+    max-height: calc(100dvh - 40px);
     z-index: 25;
   }
 
+  .map-styles-panel {
+    width: 100%;
+  }
+
   .map-styles-panel.collapsed {
-    width: auto;
+    width: 100%;
     padding: 7px 12px;
   }
 
@@ -1612,6 +1631,103 @@ body, html {
   opacity: 0.45;
 }
 
+.tour-overlay.tour-mini-mode {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}
+
+.tour-mini-mode .tour-dialog {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 10px;
+}
+
+.tour-mini-mode .tour-header {
+  gap: 4px;
+  padding: 7px 8px;
+}
+
+.tour-mini-mode .tour-header-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.tour-mini-mode .tour-header-actions button {
+  padding: 4px 6px;
+  font-size: 11px;
+}
+
+.tour-mini-mode #tourClose,
+.tour-overlay:not(.tour-mini-mode) #tourExpand,
+.tour-overlay:not(.tour-mini-mode) #tourMiniHide {
+  display: none;
+}
+
+.tour-mini-mode .tour-badge {
+  font-size: 8px;
+  letter-spacing: 0.5px;
+}
+
+.tour-mini-mode .tour-heading h2 {
+  font-size: 12px;
+}
+
+.tour-mini-mode .tour-heading p {
+  display: none;
+}
+
+.tour-mini-mode .tour-main {
+  flex: none;
+}
+
+.tour-mini-mode .tour-photo-stage {
+  flex: none;
+  height: 145px;
+  min-height: 145px;
+  padding: 6px;
+}
+
+.tour-mini-mode .tour-step-info {
+  display: block;
+  padding: 7px 9px;
+}
+
+.tour-mini-mode .tour-step-heading h3 {
+  font-size: 12px;
+}
+
+.tour-mini-mode .tour-step-info p {
+  margin-top: 4px;
+  font-size: 10px;
+  text-align: left;
+}
+
+.tour-mini-mode .tour-controls {
+  padding: 6px 8px 8px;
+}
+
+.tour-mini-mode .tour-timeline {
+  margin: 5px 0 7px;
+}
+
+.tour-mini-mode .tour-buttons {
+  gap: 4px;
+}
+
+.tour-mini-mode .tour-buttons button {
+  padding: 5px 3px;
+  font-size: 9px;
+}
+
 @media (max-width: 768px) {
   .visor-2d-header {
     top: 8px;
@@ -1680,5 +1796,28 @@ body, html {
   .tour-buttons button {
     padding: 6px 8px;
     font-size: 10px;
+  }
+
+  .tour-mini-mode .tour-photo-stage {
+    height: 95px;
+    min-height: 95px;
+  }
+
+  .tour-mini-mode .tour-badge {
+    font-size: 7px;
+    white-space: nowrap;
+  }
+
+  .tour-mini-mode .tour-heading h2 {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 11px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .tour-mini-mode .tour-buttons button {
+    padding: 5px 2px;
+    font-size: 8px;
   }
 }
