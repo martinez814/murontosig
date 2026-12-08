@@ -209,10 +209,6 @@
           <span>⚙️ Equipos y Servicios</span>
           <input type="checkbox" id="toggle-equipos" onchange="toggleCapa('toggle-equipos', 'capa-equipos')">
         </label>
-        <label class="layer-toggle">
-          <span>🏙️ Edificios del Entorno 3D</span>
-          <input type="checkbox" id="toggle-edificios-entorno" checked onchange="toggleEdificiosEntorno()">
-        </label>
       </div>
     </div>
 
@@ -256,7 +252,7 @@
     </div>
 
     <div id="stylesListBody" class="styles-list-body">
-      <div class="styles-group-label">Estilos de Visualización</div>
+      <div class="styles-group-label">Capas base</div>
       <div class="style-buttons-grid">
         <!-- Opción 1: Mapa Claro (Institucional por Defecto) -->
         <button class="style-card-btn active" data-style="mapbox://styles/mapbox/light-v11" onclick="cambiarEstiloMapa('mapbox://styles/mapbox/light-v11', this)">
@@ -298,6 +294,10 @@
           <span class="style-check">✓</span>
         </button>
       </div>
+      <label class="layer-toggle">
+        <span>🏙️ Edificios del Entorno 3D</span>
+        <input type="checkbox" id="toggle-edificios-entorno" checked onchange="toggleEdificiosEntorno()">
+      </label>
     </div>
   </aside>
 
