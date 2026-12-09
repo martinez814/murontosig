@@ -88,6 +88,8 @@ Las herramientas aparecen después de autenticar una cuenta de administrador.
 4. Si corresponde, vincula una fotografía disponible en la lista.
 5. Pulsa **Guardar Punto**.
 
+La lista incluye **Oficina con puestos de trabajo** y **Oficina con pasillo central**. Son imágenes fijas (no panorámicas 360) que se abren en el visor fotográfico del punto.
+
 Alturas rápidas disponibles: suelo (`0.0 m`), mesa PB (`0.8 m`) y piso mezzanina (`3.6 m`). La altura también se puede escribir o ajustar con el control.
 
 ### Editar, mover o eliminar
