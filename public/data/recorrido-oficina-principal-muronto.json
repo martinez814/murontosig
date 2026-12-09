@@ -1,0 +1,63 @@
+{
+  "id": "oficina-principal-muronto",
+  "title": "Oficina principal de MÜRÖNTÖ · Piso 2",
+  "start": "Entrada principal de La Pirámide",
+  "destination": "Oficina principal de MÜRÖNTÖ",
+  "steps": [
+    {
+      "image": "panoramas/recorrido-entrada-muronto/01-entrada-piramide-1.jpg",
+      "title": "Entrada de La Pirámide · 1 de 5",
+      "caption": "Comienza en el acceso principal de La Pirámide."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/02-entrada-piramide-2.jpg",
+      "title": "Entrada de La Pirámide · 2 de 5",
+      "caption": "Continúa siguiendo las imágenes hacia el interior."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/03-entrada-piramide-3.jpg",
+      "title": "Entrada de La Pirámide · 3 de 5",
+      "caption": "Sigue el trayecto fotografiado."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/04-entrada-piramide-4.jpg",
+      "title": "Entrada de La Pirámide · 4 de 5",
+      "caption": "Avanza hacia el pasillo interior."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/05-entrada-piramide-5.jpg",
+      "title": "Entrada de La Pirámide · 5 de 5",
+      "caption": "Continúa hasta el pasillo que lleva a vigilancia."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-principal-muronto/06-pasillo-1.jpg",
+      "title": "Pasillo · 1 de 2",
+      "caption": "Sigue el pasillo en dirección a la recepción de vigilancia."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-principal-muronto/07-pasillo-2.jpg",
+      "title": "Pasillo · 2 de 2",
+      "caption": "Continúa hasta el área de vigilancia."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-principal-muronto/08-recepcion-vigilancia.jpg",
+      "title": "Recepción de vigilancia",
+      "caption": "Pasa por la recepción de vigilancia para dirigirte al ascensor."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-principal-muronto/09-elevador.jpg",
+      "title": "Ascensor",
+      "caption": "Toma el ascensor para subir al piso 2."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-principal-muronto/10-pasillo-piso-2.jpg",
+      "title": "Pasillo del piso 2",
+      "caption": "Al llegar al piso 2, continúa por el pasillo."
+    },
+    {
+      "image": "panoramas/recorrido-oficina-principal-muronto/11-oficina-principal.jpg",
+      "title": "Oficina principal de MÜRÖNTÖ",
+      "caption": "Llegaste a la oficina principal de MÜRÖNTÖ."
+    }
+  ]
+}

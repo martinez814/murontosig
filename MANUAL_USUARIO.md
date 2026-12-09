@@ -30,6 +30,7 @@ La ventana permanece oculta al abrir la página. En **Recorrido Guiado**, elige 
 
 - **Hasta la recepción de MÜRÖNTÖ:** ruta de 15 pasos por vigilancia, las escaleras y los pasillos de mezzanina.
 - **Hasta la entrada de MÜRÖNTÖ:** ruta alternativa de 10 pasos, por las escaleras y dos pasillos de mezzanina.
+- **Hasta la oficina principal de MÜRÖNTÖ:** ruta de 11 pasos que continúa desde la entrada por los pasillos, vigilancia, el ascensor y el piso 2.
 - El recorrido comienza automáticamente en la ventana pequeña. Puedes dejarlo ahí o pulsar **Ampliar** para verlo a pantalla completa. **Volver** regresa al panel compacto y conserva el paso actual.
 - **Ocultar** quita el panel compacto. Para iniciar otra ruta, elige el destino correspondiente en **Recorrido Guiado**.
 - La secuencia se reproduce automáticamente; usa **Pausar** y **Reproducir** para controlarla.

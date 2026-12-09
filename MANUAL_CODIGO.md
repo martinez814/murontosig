@@ -33,6 +33,7 @@ No se necesita compilar el frontend. Los módulos se cargan desde `public/index.
 | `public/data/calibracion.json` | Valores de calibración de respaldo. |
 | `public/data/recorrido-oficina-muronto-pb.json` | Secuencia ordenada de imágenes, títulos y descripciones para llegar a la recepción de MÜRÖNTÖ en planta baja. |
 | `public/data/recorrido-entrada-muronto.json` | Ruta fotográfica alternativa desde la entrada de La Pirámide hasta la entrada de MÜRÖNTÖ. |
+| `public/data/recorrido-oficina-principal-muronto.json` | Ruta desde la entrada de La Pirámide hasta la oficina principal de MÜRÖNTÖ en el piso 2. |
 | `public/models/` | Modelos GLB de fachada exterior e interior y nota de activos. |
 | `public/panoramas/` | Fotografías para los puntos y activos optimizados del recorrido interior. |
 | `firestore.rules` | Reglas de lectura/escritura de Firestore. |
