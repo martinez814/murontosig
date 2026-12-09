@@ -1,12 +1,17 @@
-const RUTA_INTERIOR_URL = 'data/recorrido-oficina-muronto-pb.json';
+const RUTAS_INTERIORES = {
+  recepcion: 'data/recorrido-oficina-muronto-pb.json',
+  entrada: 'data/recorrido-entrada-muronto.json'
+};
 const DURACION_PASO_MS = 5500;
 
 let datosRecorrido = null;
-let cargaRecorrido = null;
+const cargasRecorrido = new Map();
 let indicePaso = 0;
 let temporizador = null;
 let reproduciendo = false;
 let solicitudReproduccion = 0;
+let solicitudImagen = 0;
+let botonRecorridoActivo = null;
 
 function obtenerElemento(id) {
   return document.getElementById(id);
@@ -28,11 +33,10 @@ function mostrarError(mensaje) {
   actualizarControles();
 }
 
-async function cargarDatosRecorrido() {
-  if (datosRecorrido) return datosRecorrido;
-  if (cargaRecorrido) return cargaRecorrido;
+async function cargarDatosRecorrido(url) {
+  if (cargasRecorrido.has(url)) return cargasRecorrido.get(url);
 
-  cargaRecorrido = fetch(RUTA_INTERIOR_URL)
+  const carga = fetch(url)
     .then(async response => {
       if (!response.ok) {
         throw new Error('No se pudo cargar la información del recorrido.');
@@ -44,15 +48,15 @@ async function cargarDatosRecorrido() {
       if (recorrido.steps.some(paso => !paso.title || !paso.image)) {
         throw new Error('Hay pasos del recorrido sin título o fotografía.');
       }
-      datosRecorrido = recorrido;
       return recorrido;
     })
     .catch(error => {
-      cargaRecorrido = null;
+      cargasRecorrido.delete(url);
       throw error;
     });
 
-  return cargaRecorrido;
+  cargasRecorrido.set(url, carga);
+  return carga;
 }
 
 function actualizarControles() {
@@ -69,7 +73,7 @@ function actualizarControles() {
       : (total && indicePaso === total - 1 ? '↻ Repetir' : '▶ Reproducir');
     playButton.disabled = !total;
   }
-  if (previousButton) previousButton.disabled = indicePaso <= 0;
+  if (previousButton) previousButton.disabled = !total || indicePaso <= 0;
   if (nextButton) nextButton.disabled = !total || indicePaso >= total - 1;
   if (timeline) timeline.disabled = !total;
   if (timeline && total) {
@@ -77,8 +81,8 @@ function actualizarControles() {
     timeline.value = String(indicePaso);
     timeline.setAttribute('aria-valuetext', `Paso ${indicePaso + 1} de ${total}`);
   }
-  if (stepCount && total) {
-    stepCount.textContent = `Paso ${indicePaso + 1} de ${total}`;
+  if (stepCount) {
+    stepCount.textContent = total ? `Paso ${indicePaso + 1} de ${total}` : '';
   }
 }
 
@@ -108,6 +112,7 @@ function mostrarPaso(nuevoIndice) {
   const caption = obtenerElemento('tourStepCaption');
   const progress = obtenerElemento('tourProgressBar');
   const indiceImagen = indicePaso;
+  const solicitudImagenActual = ++solicitudImagen;
 
   if (title) title.textContent = paso.title;
   if (caption) caption.textContent = paso.caption || '';
@@ -122,13 +127,13 @@ function mostrarPaso(nuevoIndice) {
       loading.hidden = false;
     }
     photo.onload = () => {
-      if (indiceImagen !== indicePaso) return;
+      if (solicitudImagenActual !== solicitudImagen || indiceImagen !== indicePaso) return;
       photo.hidden = false;
       if (loading) loading.hidden = true;
       if (error) error.hidden = true;
     };
     photo.onerror = () => {
-      if (indiceImagen === indicePaso) {
+      if (solicitudImagenActual === solicitudImagen && indiceImagen === indicePaso) {
         mostrarError(`No se pudo cargar la imagen del paso ${indiceImagen + 1}. Comprueba que el servidor local siga activo.`);
       }
     };
@@ -208,29 +213,34 @@ function mostrarRecorridoCompacto() {
 
 function ocultarRecorrido() {
   const modal = obtenerElemento('modalRecorridoInterior');
-  const startButton = obtenerElemento('btnIniciarRecorridoInterior');
   solicitudReproduccion += 1;
+  solicitudImagen += 1;
   pausarRecorrido();
   if (modal) modal.style.display = 'none';
-  if (startButton) {
-    startButton.disabled = false;
-    startButton.focus();
+  if (botonRecorridoActivo) {
+    botonRecorridoActivo.disabled = false;
+    botonRecorridoActivo.focus();
   }
 }
 
-async function abrirRecorrido() {
+async function abrirRecorrido(idRecorrido, boton) {
   const modal = obtenerElemento('modalRecorridoInterior');
   const title = obtenerElemento('tourTitle');
   const subtitle = obtenerElemento('tourSubtitle');
   const photo = obtenerElemento('tourPhoto');
   const loading = obtenerElemento('tourLoading');
   const error = obtenerElemento('tourError');
-  const startButton = obtenerElemento('btnIniciarRecorridoInterior');
+  const url = RUTAS_INTERIORES[idRecorrido];
   const solicitud = ++solicitudReproduccion;
 
-  if (!modal) return;
+  if (!modal || !url) return;
   pausarRecorrido();
-  if (startButton) startButton.disabled = true;
+  solicitudImagen += 1;
+  datosRecorrido = null;
+  indicePaso = 0;
+  botonRecorridoActivo = boton;
+  if (boton) boton.disabled = true;
+  actualizarControles();
   mostrarRecorridoCompacto();
   modal.setAttribute('aria-busy', 'true');
   if (photo) photo.hidden = true;
@@ -241,8 +251,9 @@ async function abrirRecorrido() {
   }
 
   try {
-    const recorrido = await cargarDatosRecorrido();
+    const recorrido = await cargarDatosRecorrido(url);
     if (solicitud !== solicitudReproduccion) return;
+    datosRecorrido = recorrido;
     if (title) title.textContent = recorrido.title;
     if (subtitle) {
       subtitle.textContent = `${recorrido.start} → ${recorrido.destination}`;
@@ -255,8 +266,8 @@ async function abrirRecorrido() {
     modal.setAttribute('aria-busy', 'false');
     mostrarError(errorCarga.message || 'No se pudo iniciar el recorrido.');
   } finally {
-    if (solicitud === solicitudReproduccion && startButton) {
-      startButton.disabled = false;
+    if (boton) {
+      boton.disabled = false;
     }
   }
 }
@@ -270,7 +281,7 @@ function alternarReproduccion() {
 }
 
 function inicializarEventosRecorrido() {
-  const startButton = obtenerElemento('btnIniciarRecorridoInterior');
+  const startButtons = document.querySelectorAll('.guided-tour-button[data-route]');
   const closeButton = obtenerElemento('tourClose');
   const expandButton = obtenerElemento('tourExpand');
   const hideButton = obtenerElemento('tourMiniHide');
@@ -280,8 +291,10 @@ function inicializarEventosRecorrido() {
   const timeline = obtenerElemento('tourTimeline');
   const modal = obtenerElemento('modalRecorridoInterior');
 
-  if (!startButton || !modal) return;
-  startButton.addEventListener('click', abrirRecorrido);
+  if (!startButtons.length || !modal) return;
+  startButtons.forEach(button => {
+    button.addEventListener('click', () => abrirRecorrido(button.dataset.route, button));
+  });
   if (closeButton) closeButton.addEventListener('click', mostrarRecorridoCompacto);
   if (expandButton) expandButton.addEventListener('click', ampliarRecorrido);
   if (hideButton) hideButton.addEventListener('click', ocultarRecorrido);

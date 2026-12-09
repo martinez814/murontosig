@@ -1,0 +1,58 @@
+{
+  "id": "entrada-muronto",
+  "title": "Entrada de MÜRÖNTÖ · Ruta alternativa",
+  "start": "Entrada principal de La Pirámide",
+  "destination": "Entrada de MÜRÖNTÖ",
+  "steps": [
+    {
+      "image": "panoramas/recorrido-entrada-muronto/01-entrada-piramide-1.jpg",
+      "title": "Entrada de La Pirámide · 1 de 5",
+      "caption": "Comienza en el acceso principal de La Pirámide."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/02-entrada-piramide-2.jpg",
+      "title": "Entrada de La Pirámide · 2 de 5",
+      "caption": "Continúa siguiendo las imágenes hacia el interior."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/03-entrada-piramide-3.jpg",
+      "title": "Entrada de La Pirámide · 3 de 5",
+      "caption": "Sigue el trayecto fotografiado."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/04-entrada-piramide-4.jpg",
+      "title": "Entrada de La Pirámide · 4 de 5",
+      "caption": "Avanza hacia el pasillo interior."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/05-entrada-piramide-5.jpg",
+      "title": "Entrada de La Pirámide · 5 de 5",
+      "caption": "Continúa hasta la zona de las escaleras."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/06-escaleras-mezzanina.jpg",
+      "title": "Escaleras a mezzanina",
+      "caption": "Sube por las escaleras hasta el piso mezzanina."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/07-mezzanina-pasillo-1.jpg",
+      "title": "Mezzanina · Pasillo 1 de 2",
+      "caption": "Al llegar a mezzanina, continúa por el pasillo."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/08-mezzanina-pasillo-2.jpg",
+      "title": "Mezzanina · Pasillo 2 de 2",
+      "caption": "Sigue el pasillo hacia MÜRÖNTÖ."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/09-pasillo-muronto.jpg",
+      "title": "Pasillo de MÜRÖNTÖ",
+      "caption": "Continúa por el pasillo hasta la entrada de la oficina."
+    },
+    {
+      "image": "panoramas/recorrido-entrada-muronto/10-entrada-muronto.jpg",
+      "title": "Entrada de MÜRÖNTÖ",
+      "caption": "Llegaste a la entrada de MÜRÖNTÖ."
+    }
+  ]
+}

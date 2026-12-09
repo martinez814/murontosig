@@ -28,10 +28,11 @@ No se necesita compilar el frontend. Los módulos se cargan desde `public/index.
 | `public/js/ui.js` | Filtros de pisos, buscador, estilos del mapa, paneles, cámaras y coordenadas. |
 | `public/js/auth.js` | Inicio de sesión visitante/administrador y cambio de permisos visibles en la interfaz. |
 | `public/js/visor2d.js` | Visor de fotografías con zoom, arrastre y cierre con `Esc`. |
-| `public/js/recorridoInterior.js` | Carga y reproducción del recorrido interior, controles de pasos y temporizador; alterna el mismo reproductor entre el panel compacto de capas y la vista ampliada. |
+| `public/js/recorridoInterior.js` | Carga y reproducción de las rutas fotográficas seleccionadas, controles de pasos y temporizador; alterna el mismo reproductor entre el panel compacto y la vista ampliada. |
 | `public/office_data.js` | Colecciones GeoJSON locales iniciales e índice de búsqueda; actualmente vacíos por defecto. |
 | `public/data/calibracion.json` | Valores de calibración de respaldo. |
 | `public/data/recorrido-oficina-muronto-pb.json` | Secuencia ordenada de imágenes, títulos y descripciones para llegar a la recepción de MÜRÖNTÖ en planta baja. |
+| `public/data/recorrido-entrada-muronto.json` | Ruta fotográfica alternativa desde la entrada de La Pirámide hasta la entrada de MÜRÖNTÖ. |
 | `public/models/` | Modelos GLB de fachada exterior e interior y nota de activos. |
 | `public/panoramas/` | Fotografías para los puntos y activos optimizados del recorrido interior. |
 | `firestore.rules` | Reglas de lectura/escritura de Firestore. |
@@ -49,7 +50,7 @@ No se necesita compilar el frontend. Los módulos se cargan desde `public/index.
 
 Los documentos de Firestore usados por el frontend son `edificio/puntos` y `edificio/calibracion`.
 
-`#right-side-panels` organiza dos tarjetas independientes en el lado derecho: `#map-styles-panel` para las capas y el reproductor compacto debajo. El reproductor empieza oculto y solo se muestra al pulsar `#btnIniciarRecorridoInterior`. Al ampliarlo, `recorridoInterior.js` mueve ese mismo elemento a `document.body`; al volver, lo devuelve al contenedor derecho. Así se conservan un único estado de paso y un único temporizador.
+`#right-side-panels` organiza dos tarjetas independientes en el lado derecho: `#map-styles-panel` para las capas y el reproductor compacto debajo. El reproductor empieza oculto y se muestra al elegir uno de los destinos en **Recorrido Guiado**. `recorridoInterior.js` carga la secuencia JSON correspondiente y reutiliza el mismo reproductor para ambas rutas. Al ampliarlo, mueve ese elemento a `document.body`; al volver, lo devuelve al contenedor derecho. Así se conserva un único estado de paso y un único temporizador.
 
 ## 4. Ejecutar localmente
 
@@ -78,7 +79,7 @@ El comando ejecuta `npm run verify`, que comprueba:
 - que los manejadores inline de `index.html` estén expuestos desde `main.js`;
 - validez de JSON;
 - existencia de modelos, fotografías y otros activos referenciados;
-- existencia de las imágenes y estructura básica del recorrido interior;
+- existencia de las imágenes y estructura básica de cada recorrido interior;
 - ausencia de la contraseña de administrador heredada en el código público.
 
 Después de cambiar HTML o módulos, ejecuta la verificación antes de publicar.

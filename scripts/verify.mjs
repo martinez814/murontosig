@@ -8,6 +8,10 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const JS_DIR = path.join(PUBLIC_DIR, 'js');
+const ROUTE_FILES = [
+  'recorrido-oficina-muronto-pb.json',
+  'recorrido-entrada-muronto.json'
+];
 
 const failures = [];
 
@@ -111,7 +115,7 @@ function checkJsonFiles() {
     'package.json',
     'vercel.json',
     'public/data/calibracion.json',
-    'public/data/recorrido-oficina-muronto-pb.json'
+    ...ROUTE_FILES.map(file => path.join('public', 'data', file))
   ];
 
   for (const rel of jsonPaths) {
@@ -133,26 +137,27 @@ function checkAssetsAndSecurity() {
   const expectedAssets = [
     'public/css/main.css',
     'public/office_data.js',
-    'public/data/calibracion.json',
-    'public/data/recorrido-oficina-muronto-pb.json'
+    'public/data/calibracion.json'
   ];
 
-  try {
-    const routePath = path.join(PUBLIC_DIR, 'data', 'recorrido-oficina-muronto-pb.json');
-    const route = JSON.parse(fs.readFileSync(routePath, 'utf8'));
-    if (!Array.isArray(route.steps) || route.steps.length === 0) {
-      fail('El recorrido interior debe tener al menos un paso con fotografía');
-    } else {
-      for (const step of route.steps) {
-        if (typeof step.image !== 'string' || typeof step.title !== 'string') {
-          fail('Cada paso del recorrido interior debe tener imagen y título');
-          continue;
+  for (const routeFile of ROUTE_FILES) {
+    try {
+      const routePath = path.join(PUBLIC_DIR, 'data', routeFile);
+      const route = JSON.parse(fs.readFileSync(routePath, 'utf8'));
+      if (!Array.isArray(route.steps) || route.steps.length === 0) {
+        fail(`El recorrido ${routeFile} debe tener al menos un paso con fotografía`);
+      } else {
+        for (const step of route.steps) {
+          if (typeof step.image !== 'string' || typeof step.title !== 'string') {
+            fail(`Cada paso de ${routeFile} debe tener imagen y título`);
+            continue;
+          }
+          expectedAssets.push(path.join('public', step.image));
         }
-        expectedAssets.push(path.join('public', step.image));
       }
+    } catch (err) {
+      fail(`No se pudo validar el recorrido ${routeFile}: ${err.message}`);
     }
-  } catch (err) {
-    fail(`No se pudo validar el recorrido interior: ${err.message}`);
   }
 
   for (const m of html.matchAll(/value="(panoramas\/[^"]+)"/g)) {

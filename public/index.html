@@ -14,7 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
   <!-- Estilos Personalizados -->
-  <link rel="stylesheet" href="css/main.css?v=50">
+  <link rel="stylesheet" href="css/main.css?v=52">
 </head>
 <body>
 
@@ -76,10 +76,15 @@
 
     <div class="guided-tour-card">
       <div class="section-title">Recorrido Guiado</div>
-      <p>Desde la entrada principal hasta la recepción de MÜRÖNTÖ, planta baja.</p>
-      <button id="btnIniciarRecorridoInterior" class="btn-action guided-tour-button" type="button">
-        🎬 Ver cómo llegar a MÜRÖNTÖ
-      </button>
+      <p>Elige tu destino desde la entrada principal de La Pirámide.</p>
+      <div class="guided-tour-options">
+        <button id="btnIniciarRecorridoRecepcion" class="btn-action guided-tour-button" data-route="recepcion" type="button">
+          🎬 Hasta la recepción de MÜRÖNTÖ
+        </button>
+        <button id="btnIniciarRecorridoEntrada" class="btn-action guided-tour-button" data-route="entrada" type="button">
+          🚪 Hasta la entrada de MÜRÖNTÖ
+        </button>
+      </div>
     </div>
 
     <!-- Gestor y Editor de Puntos Espaciales (Exclusivo Administrador) -->
@@ -308,7 +313,7 @@
         <header class="tour-header">
           <div class="tour-heading">
             <span class="tour-badge">RECORRIDO INTERIOR</span>
-            <h2 id="tourTitle">Oficina MÜRÖNTÖ · Planta baja</h2>
+            <h2 id="tourTitle">Recorrido a MÜRÖNTÖ</h2>
             <p id="tourSubtitle">Entrada principal → Recepción de MÜRÖNTÖ</p>
           </div>
           <div class="tour-header-actions">
@@ -556,7 +561,7 @@
   <script src="office_data.js?v=37"></script>
 
   <!-- 2. Cargar Arquitectura Modular ES (Escena 3D, Calibración, Puntos, Auth y Visor de Fotos) -->
-  <script type="module" src="js/main.js?v=54"></script>
+  <script type="module" src="js/main.js?v=56"></script>
 
 </body>
 </html>
