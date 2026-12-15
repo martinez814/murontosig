@@ -1,0 +1,58 @@
+{
+  "id": "recepcion-estacionamiento",
+  "title": "Recepción · Desde el estacionamiento",
+  "start": "Entrada del estacionamiento de La Pirámide",
+  "destination": "Recepción",
+  "steps": [
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/01-estacionamiento-piramide.jpg",
+      "title": "Estacionamiento de La Pirámide",
+      "caption": "Comienza en el estacionamiento de La Pirámide."
+    },
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/02-entrada-estacionamiento.jpg",
+      "title": "Entrada al estacionamiento",
+      "caption": "Ingresa por la entrada del estacionamiento."
+    },
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/03-escaleras-estacionamiento-1.jpg",
+      "title": "Escaleras del estacionamiento · 1 de 4",
+      "caption": "Dirígete hacia las escalesras del estacionamiento."
+    },
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/04-escaleras-estacionamiento-2.jpg",
+      "title": "Escaleras del estacionamiento · 2 de 4",
+      "caption": "Suba por las escaleras."
+    },
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/05-escaleras-estacionamiento-3.jpg",
+      "title": "Escaleras del estacionamiento · 3 de 4",
+      "caption": "Sigue el trayecto hacia el pasillo."
+    },
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/06-escaleras-estacionamiento-4.jpg",
+      "title": "Escaleras del estacionamiento · 4 de 4",
+      "caption": "Al terminar las escaleras, continúa hacia el pasillo."
+    },
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/07-pasillo-recepcion-1.jpg",
+      "title": "Pasillo a recepción · 1 de 3",
+      "caption": "Avanza por el pasillo hacia recepción."
+    },
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/08-pasillo-recepcion-2.jpg",
+      "title": "Pasillo a recepción · 2 de 3",
+      "caption": "Continúa siguiendo el pasillo y gire a la izquierda."
+    },
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/09-pasillo-recepcion-3.jpg",
+      "title": "Pasillo a recepción · 3 de 3",
+      "caption": "Dirígete hacia la recepción."
+    },
+    {
+      "image": "panoramas/recorrido-recepcion-estacionamiento/10-recepcion-vigilancia.jpg",
+      "title": "Recepción",
+      "caption": "Llegaste a la recepción."
+    }
+  ]
+}

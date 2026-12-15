@@ -1,7 +1,8 @@
 const RUTAS_INTERIORES = {
   recepcion: 'data/recorrido-oficina-muronto-pb.json',
   entrada: 'data/recorrido-entrada-muronto.json',
-  'oficina-principal': 'data/recorrido-oficina-principal-muronto.json'
+  'oficina-principal': 'data/recorrido-oficina-principal-muronto.json',
+  'recepcion-estacionamiento': 'data/recorrido-recepcion-estacionamiento.json'
 };
 const DURACION_PASO_MS = 5500;
 

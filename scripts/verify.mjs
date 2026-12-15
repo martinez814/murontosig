@@ -11,7 +11,8 @@ const JS_DIR = path.join(PUBLIC_DIR, 'js');
 const ROUTE_FILES = [
   'recorrido-oficina-muronto-pb.json',
   'recorrido-entrada-muronto.json',
-  'recorrido-oficina-principal-muronto.json'
+  'recorrido-oficina-principal-muronto.json',
+  'recorrido-recepcion-estacionamiento.json'
 ];
 
 const failures = [];

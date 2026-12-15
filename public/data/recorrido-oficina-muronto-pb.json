@@ -22,7 +22,7 @@
     {
       "image": "panoramas/recorrido-oficina-muronto-pb/04-entrada-piramide-4.jpg",
       "title": "Entrada de La Pirámide · 4 de 5",
-      "caption": "Avanza hacia el pasillo que conduce a vigilancia."
+      "caption": "Avanza hacia el pasillo que conduce a recepción."
     },
     {
       "image": "panoramas/recorrido-oficina-muronto-pb/05-entrada-piramide-5.jpg",
@@ -32,17 +32,17 @@
     {
       "image": "panoramas/recorrido-oficina-muronto-pb/06-pasillo-1.jpg",
       "title": "Pasillo · 1 de 2",
-      "caption": "Sigue el pasillo hacia la recepción de vigilancia."
+      "caption": "Sigue el pasillo hacia la recepción."
     },
     {
       "image": "panoramas/recorrido-oficina-muronto-pb/07-pasillo-2.jpg",
       "title": "Pasillo · 2 de 2",
-      "caption": "Continúa hasta el punto de vigilancia."
+      "caption": "Continúa hasta el punto de recepción."
     },
     {
       "image": "panoramas/recorrido-oficina-muronto-pb/08-recepcion-vigilancia.jpg",
-      "title": "Recepción de vigilancia",
-      "caption": "Pasa por la recepción de vigilancia."
+      "title": "Recepción",
+      "caption": "Pasa por la recepción."
     },
     {
       "image": "panoramas/recorrido-oficina-muronto-pb/09-escaleras.jpg",
