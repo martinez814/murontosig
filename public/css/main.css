@@ -1196,20 +1196,36 @@ body, html {
 
   #control-panel {
     position: absolute;
-    top: 14px;
-    left: 14px;
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: calc(14px + env(safe-area-inset-left, 0px));
     width: min(88vw, 350px);
-    max-height: calc(100vh - 80px);
+    max-height: none;
     border-radius: 12px;
     padding: 12px 14px;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+
+  #control-panel .panel-header {
+    flex-shrink: 0;
+  }
+
+  #controlPanelBody {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   #control-panel.collapsed {
     width: auto;
+    bottom: auto;
     max-height: none;
     padding: 7px 12px;
     border-radius: 9999px;
+    overflow: visible;
   }
 
   /* Ocultar barra inferior de coordenadas en móvil para ganar espacio táctil */
